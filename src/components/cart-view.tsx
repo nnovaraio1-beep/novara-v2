@@ -31,7 +31,7 @@ export function CartView({ services }: { services: Service[] }) {
           const lineTotal = pkg.price === null ? null : pkg.price * line.quantity + lineAddons.reduce((s, a) => s + a.price, 0);
           return (
             <li key={line.slug} className="card flex flex-col gap-6 p-6 sm:flex-row">
-              <div className="ratio-16-9 relative w-full shrink-0 overflow-hidden rounded-[--radius-md] sm:w-48"><Image unoptimized={pkg.image.startsWith("https:")} src={pkg.image} alt={(locale === "ar" ? pkg.titleAr : pkg.titleEn)} fill sizes="192px" className="object-cover" /></div>
+              <div className="ratio-16-9 relative w-full shrink-0 overflow-hidden rounded-[--radius-md] sm:w-48"><Image unoptimized={pkg.image.startsWith("https:") || pkg.image.startsWith("/api/media/")} src={pkg.image} alt={(locale === "ar" ? pkg.titleAr : pkg.titleEn)} fill sizes="192px" className="object-cover" /></div>
               <div className="flex-1">
                 <div className="flex items-start justify-between gap-4">
                   <div><p className="text-[13px] text-[--color-brand-light]">{pkg.category}</p><h2 className="mt-1 text-[19px] font-bold"><Link href={services.some(s => s.slug === pkg.slug) ? `/services/${pkg.slug}` : `/store/${pkg.slug}`} className="hover:underline">{(locale === "ar" ? pkg.titleAr : pkg.titleEn)}</Link></h2></div>

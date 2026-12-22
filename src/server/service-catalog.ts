@@ -9,6 +9,7 @@ const strings = (v: unknown, fallback: string[]) => Array.isArray(v) ? v.filter(
 export function serviceImagePath(value: string | null | undefined): string | undefined {
   if (!value) return undefined;
   const path = value.startsWith("url:") ? value.slice(4) : value;
+  if (/^\/api\/media\/service-images\/[a-f0-9-]{36}$/.test(path)) return path;
   if (/^\/images\/[a-zA-Z0-9_/.\-]+$/.test(path) && !path.includes("..")) return path;
   try { const u = new URL(path); if (u.protocol === "https:" && !u.username && !u.password && u.port === "") return u.href; } catch {}
   return undefined;

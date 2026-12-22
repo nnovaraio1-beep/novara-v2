@@ -17,7 +17,7 @@ export function ServiceCard({ service, index = 0 }: { service: Service; index?: 
     <article className="card group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[--color-border-strong]">
       <Link href={`/services/${service.slug}`} className="relative block">
         <div className="ratio-16-10 relative overflow-hidden">
-          <Image unoptimized={service.image.startsWith("https:")} src={service.image} alt={title} fill loading={index < 3 ? "eager" : "lazy"}
+          <Image unoptimized={service.image.startsWith("https:") || service.image.startsWith("/api/media/")} src={service.image} alt={title} fill loading={index < 3 ? "eager" : "lazy"}
             sizes="(max-width:768px) 100vw, (max-width:1280px) 50vw, 420px"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
           <div className="absolute inset-0 bg-gradient-to-t from-[--color-bg-elev] via-transparent to-transparent" />

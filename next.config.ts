@@ -5,6 +5,7 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
+  experimental: { serverActions: { bodySizeLimit: "3mb" } },
   reactStrictMode: true,
   poweredByHeader: false,
 };

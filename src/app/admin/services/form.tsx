@@ -62,6 +62,7 @@ export function ServiceForm({ initial, categories }: { initial: ServiceFormData;
         <Field label="Timeline (Arabic)"><Input name="timelineAr" defaultValue={initial.timelineAr} dir="rtl" /></Field>
       </div>
       <Field label="Service image / صورة الخدمة" error={errors.imageUrl} hint="HTTPS image URL or /images/…"><Input name="imageUrl" defaultValue={initial.imageUrl ?? ""} placeholder="https://…" /></Field>
+      <Field label="Upload image / رفع صورة من الجهاز" error={errors.imageFile} hint="PNG, JPEG, WebP · maximum 2 MB"><input name="imageFile" type="file" accept="image/png,image/jpeg,image/webp" /></Field>
       <div style={{ display: "flex", gap: 28, padding: "8px 0" }}>
         <Toggle checked={featured} onChange={setFeatured} label="Featured" />
         <Toggle checked={purchasable} onChange={setPurchasable} label="Purchasable" />

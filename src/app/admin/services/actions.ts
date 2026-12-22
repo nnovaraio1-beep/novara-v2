@@ -8,6 +8,7 @@ import {
   slugify,
   type ActionResult,
 } from "@/server/admin/action";
+import { saveServiceImage } from "@/server/service-image";
 import { serviceImagePath } from "@/server/service-catalog";
 import { ValidationError, parse, v } from "@/lib/validate";
 
@@ -54,7 +55,7 @@ const serviceSchema = v.object({
   ),
 });
 
-function fromForm(fd: FormData) {
+async function fromForm(fd: FormData) {
   const raw = Object.fromEntries(fd.entries());
 
   const parsed = parse(serviceSchema, {
@@ -67,7 +68,8 @@ function fromForm(fd: FormData) {
       : undefined,
   });
 
-  const image = serviceImagePath(parsed.imageUrl);
+  const uploaded = await saveServiceImage(fd.get("imageFile"));
+  const image = uploaded ?? serviceImagePath(parsed.imageUrl);
   if (parsed.imageUrl && !image) throw new ValidationError([{path: "imageUrl", message: "Use an HTTPS image URL or local /images/ path"}]);
   return {
     slug: slugify(parsed.slug),
@@ -116,7 +118,7 @@ export async function createService(
       const db = requireDb();
 
       const created = await db.service.create({
-        data: fromForm(fd),
+        data: await fromForm(fd),
       });
 
       revalidatePath("/admin/services");
@@ -167,7 +169,7 @@ export async function updateService(
 
       await db.service.update({
         where: { id },
-        data: fromForm(fd),
+        data: await fromForm(fd),
       });
 
       revalidatePath("/admin/services");
