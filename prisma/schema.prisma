@@ -508,6 +508,10 @@ model Quotation {
 }
 
 model Payment {
+  checkoutIntegrity String?
+  providerReference String? @unique
+  lastVerifiedAt DateTime?
+  gatewayMode String?
   id          String   @id @default(cuid())
   orderId     String
   provider    String
