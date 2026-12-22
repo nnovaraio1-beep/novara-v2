@@ -4,11 +4,13 @@ import { CheckoutFlow } from "@/components/checkout-flow";
 import { onlinePaymentAvailable, manualPaymentEnabled } from "@/lib/payments/registry";
 import { NOINDEX_METADATA } from "@/lib/seo";
 
+import { getPublicServices } from "@/server/service-catalog";
+export const dynamic = "force-dynamic";
 export const metadata = NOINDEX_METADATA;
 
 export default async function CheckoutPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   // Availability decided on the SERVER; the browser never guesses whether a gateway exists.
-  return <CheckoutFlow onlineAvailable={onlinePaymentAvailable()} manualAvailable={manualPaymentEnabled()} />;
+  return <CheckoutFlow services={await getPublicServices()} onlineAvailable={onlinePaymentAvailable()} manualAvailable={manualPaymentEnabled()} />;
 }

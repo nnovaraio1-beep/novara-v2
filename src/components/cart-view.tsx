@@ -5,15 +5,16 @@ import { Link } from "@/i18n/navigation";
 import { Trash2, Minus, Plus, ArrowRight, ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/pricing";
-import { PACKAGES, pkgTitle } from "@/data/packages";
+import type { Service } from "@/data/services";
+import { PACKAGES } from "@/data/packages";
 import { ADDONS, addonTitle } from "@/data/addons";
 
-export function CartView() {
+export function CartView({ services }: { services: Service[] }) {
   const t = useTranslations("cart");
   const locale = useLocale();
   const cart = useCart();
   const addonPrice = new Map(ADDONS.map((a) => [a.slug, a.price]));
-  const rows = cart.lines.map((line) => ({ line, pkg: PACKAGES.find((p) => p.slug === line.slug) })).filter((r): r is { line: typeof r.line; pkg: NonNullable<typeof r.pkg> } => Boolean(r.pkg));
+  const rows = cart.lines.map((line) => ({ line, pkg: PACKAGES.find((p) => p.slug === line.slug) ?? services.find(s => s.slug === line.slug && s.purchasable !== false) })).filter((r): r is { line: typeof r.line; pkg: NonNullable<typeof r.pkg> } => Boolean(r.pkg));
   const subtotal = rows.reduce((s, { line, pkg }) => pkg.price === null ? s : s + pkg.price * line.quantity + line.addons.reduce((a, k) => a + (addonPrice.get(k) ?? 0), 0), 0);
   const requiresQuote = rows.some((r) => r.pkg.price === null);
 
@@ -30,10 +31,10 @@ export function CartView() {
           const lineTotal = pkg.price === null ? null : pkg.price * line.quantity + lineAddons.reduce((s, a) => s + a.price, 0);
           return (
             <li key={line.slug} className="card flex flex-col gap-6 p-6 sm:flex-row">
-              <div className="ratio-16-9 relative w-full shrink-0 overflow-hidden rounded-[--radius-md] sm:w-48"><Image src={pkg.image} alt={pkgTitle(pkg, locale)} fill sizes="192px" className="object-cover" /></div>
+              <div className="ratio-16-9 relative w-full shrink-0 overflow-hidden rounded-[--radius-md] sm:w-48"><Image unoptimized={pkg.image.startsWith("https:")} src={pkg.image} alt={(locale === "ar" ? pkg.titleAr : pkg.titleEn)} fill sizes="192px" className="object-cover" /></div>
               <div className="flex-1">
                 <div className="flex items-start justify-between gap-4">
-                  <div><p className="text-[13px] text-[--color-brand-light]">{pkg.category}</p><h2 className="mt-1 text-[19px] font-bold"><Link href={`/store/${pkg.slug}`} className="hover:underline">{pkgTitle(pkg, locale)}</Link></h2></div>
+                  <div><p className="text-[13px] text-[--color-brand-light]">{pkg.category}</p><h2 className="mt-1 text-[19px] font-bold"><Link href={services.some(s => s.slug === pkg.slug) ? `/services/${pkg.slug}` : `/store/${pkg.slug}`} className="hover:underline">{(locale === "ar" ? pkg.titleAr : pkg.titleEn)}</Link></h2></div>
                   <button onClick={() => cart.remove(line.slug)} aria-label={t("remove")} className="grid size-9 shrink-0 place-items-center rounded-full border border-[--border-hairline] text-[--color-text-dim] hover:text-[--color-text]"><Trash2 className="size-4" aria-hidden /></button>
                 </div>
                 {lineAddons.length > 0 && <ul className="mt-3 flex flex-wrap gap-2">{lineAddons.map((a) => (<li key={a.slug} className="rounded-full border border-[--border-hairline] px-3 py-1 text-[13px] text-[--color-text-dim]">{addonTitle(a, locale)}</li>))}</ul>}

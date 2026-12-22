@@ -40,8 +40,8 @@ export async function POST(req: Request) {
   if (body.lines.length === 0) return NextResponse.json({ error: "empty_cart" }, { status: 400 });
 
   // Server is the only price authority.
-  const resolved = resolveOrder(body.lines.map((l) => ({ slug: l.slug, kind: l.kind, quantity: l.quantity, addons: l.addons })), body.coupon);
-  if (resolved.lines.length === 0) return NextResponse.json({ error: "no_valid_items" }, { status: 400 });
+  const resolved = await resolveOrder(body.lines.map((l) => ({ slug: l.slug, kind: l.kind, quantity: l.quantity, addons: l.addons })), body.coupon);
+  if (resolved.lines.length !== body.lines.length) return NextResponse.json({ error: "no_valid_items" }, { status: 400 });
 
   const mustQuote = resolved.requiresQuote || body.paymentMethod === "quotation";
   if (!mustQuote && body.paymentMethod === "bank_transfer" && !manualPaymentEnabled()) return NextResponse.json({ error: "manual_disabled" }, { status: 409 });

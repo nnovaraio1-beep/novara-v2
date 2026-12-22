@@ -6,22 +6,22 @@ import { Check, Loader2, AlertTriangle, CreditCard, Landmark, FileText } from "l
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/pricing";
 import { PACKAGES } from "@/data/packages";
-import { SERVICES } from "@/data/services";
+import type { Service } from "@/data/services";
 import { ADDONS } from "@/data/addons";
 import { POLICY_VERSION } from "@/data/legal";
 
 type Step = 0 | 1 | 2 | 3 | 4;
 type Method = "online" | "bank_transfer" | "quotation";
 
-function findItem(slug: string) {
+function findItem(slug: string, services: Service[]) {
   const p = PACKAGES.find((x) => x.slug === slug);
   if (p) return { slug: p.slug, kind: "package" as const, price: p.price, billing: p.billingType, titleEn: p.titleEn, titleAr: p.titleAr };
-  const s = SERVICES.find((x) => x.slug === slug);
+  const s = services.find((x) => x.slug === slug && x.purchasable !== false);
   if (s) return { slug: s.slug, kind: "service" as const, price: s.price, billing: s.billingType, titleEn: s.titleEn, titleAr: s.titleAr };
   return null;
 }
 
-export function CheckoutFlow({ onlineAvailable, manualAvailable }: { onlineAvailable: boolean; manualAvailable: boolean }) {
+export function CheckoutFlow({ onlineAvailable, manualAvailable, services }: { onlineAvailable: boolean; manualAvailable: boolean; services: Service[] }) {
   const t = useTranslations("checkout");
   const locale = useLocale();
   const router = useRouter();
@@ -33,7 +33,7 @@ export function CheckoutFlow({ onlineAvailable, manualAvailable }: { onlineAvail
   const [form, setForm] = useState({ fullName: "", email: "", phone: "", company: "", country: "Jordan", city: "", address: "", taxNumber: "", coupon: "", notes: "", acceptPolicies: false });
 
   const addonPrice = new Map(ADDONS.map((a) => [a.slug, a.price]));
-  const rows = cart.lines.map((line) => ({ line, item: findItem(line.slug) })).filter((r): r is { line: typeof r.line; item: NonNullable<ReturnType<typeof findItem>> } => Boolean(r.item));
+  const rows = cart.lines.map((line) => ({ line, item: findItem(line.slug, services) })).filter((r): r is { line: typeof r.line; item: NonNullable<ReturnType<typeof findItem>> } => Boolean(r.item));
   const requiresQuote = rows.some((r) => r.item.price === null);
   const subtotal = rows.reduce((s, { line, item }) => item.price === null ? s : s + item.price * line.quantity + line.addons.reduce((a, k) => a + (addonPrice.get(k) ?? 0), 0), 0);
 
@@ -56,7 +56,7 @@ export function CheckoutFlow({ onlineAvailable, manualAvailable }: { onlineAvail
     try {
       const res = await fetch("/api/checkout/session", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, locale, acceptTerms: String(form.acceptPolicies), acceptPrivacy: String(form.acceptPolicies), acceptRefund: String(form.acceptPolicies), acceptDelivery: String(form.acceptPolicies), policyVersion: POLICY_VERSION, paymentMethod: method,
-          lines: cart.lines.map((l) => ({ slug: l.slug, kind: findItem(l.slug)?.kind ?? "package", quantity: l.quantity, addons: l.addons })) }) });
+          lines: cart.lines.map((l) => ({ slug: l.slug, kind: findItem(l.slug, services)?.kind ?? "package", quantity: l.quantity, addons: l.addons })) }) });
       const data = await res.json();
       if (!res.ok) { setError(data.error === "online_payment_unavailable" ? t("errors.unavailable") : t("errors.generic")); setBusy(false); return; }
       cart.clear();

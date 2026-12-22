@@ -30,13 +30,14 @@ async function main() {
 
   for (const [i, s] of SERVICES.entries()) {
     const data = {
+      categoryKey: s.group, imageId: "url:" + s.image,
       titleEn: s.titleEn, titleAr: s.titleAr, descriptionEn: s.descriptionEn, descriptionAr: s.descriptionAr,
       valueEn: s.valueEn ?? null, valueAr: s.valueAr ?? null, priceFils: fils(s.price), billingType: s.billingType,
       timelineEn: s.timelineEn ?? null, timelineAr: s.timelineAr ?? null,
       featuresEn: s.featuresEn ?? [], featuresAr: s.featuresAr ?? [],
       featured: Boolean(s.feature), purchasable: true, status: "published" as const, order: i,
     };
-    await db.service.upsert({ where: { slug: s.slug }, update: data, create: { slug: s.slug, ...data } });
+    await db.service.upsert({ where: { slug: s.slug }, update: {}, create: { slug: s.slug, ...data } });
   }
   console.log(`✓ ${SERVICES.length} خدمة`);
 
@@ -49,7 +50,7 @@ async function main() {
       platforms: p.platforms ?? null, posts: p.posts ?? null, stories: p.stories ?? null, reels: p.videos ?? null,
       popular: Boolean((p as { popular?: boolean }).popular), status: "published" as const, order: i,
     };
-    await db.package.upsert({ where: { slug: p.slug }, update: data, create: { slug: p.slug, ...data } });
+    await db.package.upsert({ where: { slug: p.slug }, update: {}, create: { slug: p.slug, ...data } });
   }
   console.log(`✓ ${PACKAGES.length} باقة`);
 

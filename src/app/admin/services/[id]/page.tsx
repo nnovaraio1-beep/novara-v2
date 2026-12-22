@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { AdminPage, PageHeader } from "@/components/admin/page-guard";
 import { db } from "@/server/db";
+import { serviceImagePath } from "@/server/service-catalog";
 import { ServiceForm } from "../form";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +16,7 @@ export default async function EditServicePage({ params }: { params: Promise<{ id
   return (
     <AdminPage permission="store.write">
       <PageHeader title={s.titleEn} subtitle="Edit service" breadcrumb={[{ label: "Services" }, { label: "Edit" }]} />
-      <ServiceForm categories={categories} initial={{ id: s.id, slug: s.slug, titleEn: s.titleEn, titleAr: s.titleAr, descriptionEn: s.descriptionEn, descriptionAr: s.descriptionAr, valueEn: s.valueEn ?? "", valueAr: s.valueAr ?? "", categoryKey: s.categoryKey ?? "", priceFils: s.priceFils, billingType: s.billingType, timelineEn: s.timelineEn ?? "", timelineAr: s.timelineAr ?? "", status: s.status, featured: s.featured, purchasable: s.purchasable, order: s.order }} />
+      <ServiceForm categories={categories} initial={{ id: s.id, imageUrl: serviceImagePath(s.imageId) ?? "", slug: s.slug, titleEn: s.titleEn, titleAr: s.titleAr, descriptionEn: s.descriptionEn, descriptionAr: s.descriptionAr, valueEn: s.valueEn ?? "", valueAr: s.valueAr ?? "", categoryKey: s.categoryKey ?? "", priceFils: s.priceFils, billingType: s.billingType, timelineEn: s.timelineEn ?? "", timelineAr: s.timelineAr ?? "", status: s.status, featured: s.featured, purchasable: s.purchasable, order: s.order }} />
     </AdminPage>
   );
 }
