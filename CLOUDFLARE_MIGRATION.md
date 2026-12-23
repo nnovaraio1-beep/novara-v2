@@ -12,3 +12,10 @@ This does not deploy a Worker or change DNS. The original Node/Netlify applicati
 - Use the dashboard to create a separate Workers project named novara-v2-preview and authorize GitHub repository access. Do not point the production domain at it until the compatibility gates pass. Store real credentials in the service's secret store, never in source or chat. Avoid Paid plan or billable add-ons unless explicitly approved.
 
 References: https://developers.cloudflare.com/workers/framework-guides/web-apps/opennext/ ; https://developers.cloudflare.com/workers/platform/limits/ ; https://developers.cloudflare.com/hyperdrive/
+
+## Isolated Worker preview deployment
+
+- Cloudflare dashboard Worker: `novara-v2` (no custom domains or routes connected as of setup).
+- Build branch: `cloudflare/novara-preview`; build command `npm run build:worker`; deploy command `npx wrangler deploy`.
+- Dependency installation, production audit, Next.js lint/typecheck, mocked HyperPay tests, OpenNext build, Wrangler dry run and local Worker GET smoke checks passed in [CI run 51239894210](https://github.com/nnovaraio1-beep/novara-v2/actions/runs/51239894210).
+- This is only a preview on the free Workers plan. Use the workers.dev URL to check public pages. No production database, authentication secrets, live-payment credentials or custom domain should be added until runtime compatibility and end-to-end tests pass. Native Argon2 cannot execute on Workers; a working login form is not proof that password authentication works.
