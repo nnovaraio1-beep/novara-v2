@@ -1,6 +1,6 @@
 /**
  * Sixteen services. Each maps to its own cropped image under
- * public/images/services-v2/. Shape matches the spec exactly:
+ * public/images/services-v3/. Shape matches the spec exactly:
  * id, slug, category, image, titleEn/Ar, descriptionEn/Ar, price, currency,
  * billingType, timeline, featuresEn/Ar — plus detail-page fields.
  *
@@ -27,13 +27,13 @@ export interface Service {
 }
 
 export const SERVICES: Service[] = [
-{"slug":"digital-brief","group":"design","titleEn":"Digital project starter brief","titleAr":"ملف تخطيط مشروع رقمي","descriptionEn":"A concise downloadable project-planning checklist for your next website, campaign or app. Delivered manually by NOVARA after order confirmation.","descriptionAr":"قائمة تحقق مختصرة لتخطيط موقع أو حملة أو تطبيق، تُرسل يدوياً من نوفارا بعد تأكيد الطلب.","price":1,"image":"/images/services-v2/digital-brief.webp","id":"svc-digital-brief","category":"Design","valueEn":"A concise downloadable project-planning checklist for your next website, campaign or app. Delivered manually by NOVARA after order confirmation.","valueAr":"قائمة تحقق مختصرة لتخطيط موقع أو حملة أو تطبيق، تُرسل يدوياً من نوفارا بعد تأكيد الطلب.","currency":"JOD","billingType":"once","timelineEn":"Within 2 business days","timelineAr":"خلال يومي عمل","bestForEn":"Small businesses and digital projects","bestForAr":"المشاريع والأعمال الصغيرة","featuresEn":["A concise downloadable project-planning checklist for your next website, campaign or app. Delivered manually by NOVARA after order confirmation."],"featuresAr":["قائمة تحقق مختصرة لتخطيط موقع أو حملة أو تطبيق، تُرسل يدوياً من نوفارا بعد تأكيد الطلب."],"processEn":["Submit requirements","Review","Deliver"],"processAr":["إرسال المتطلبات","المراجعة","التسليم"]},
-{"slug":"whatsapp-order-page","group":"web","titleEn":"WhatsApp ordering page","titleAr":"صفحة طلبات واتساب","descriptionEn":"A mobile-friendly branded menu or service page with direct WhatsApp ordering.","descriptionAr":"صفحة احترافية متوافقة مع الهاتف لعرض المنيو أو الخدمات واستقبال الطلبات عبر واتساب.","price":49,"image":"/images/services-v2/whatsapp-order-page.webp","id":"svc-whatsapp-order-page","category":"Web","valueEn":"A mobile-friendly branded menu or service page with direct WhatsApp ordering.","valueAr":"صفحة احترافية متوافقة مع الهاتف لعرض المنيو أو الخدمات واستقبال الطلبات عبر واتساب.","currency":"JOD","billingType":"once","timelineEn":"Within 2 business days","timelineAr":"خلال يومي عمل","bestForEn":"Small businesses and digital projects","bestForAr":"المشاريع والأعمال الصغيرة","featuresEn":["A mobile-friendly branded menu or service page with direct WhatsApp ordering."],"featuresAr":["صفحة احترافية متوافقة مع الهاتف لعرض المنيو أو الخدمات واستقبال الطلبات عبر واتساب."],"processEn":["Submit requirements","Review","Deliver"],"processAr":["إرسال المتطلبات","المراجعة","التسليم"]},
-{"slug":"ai-product-photography","group":"ai","titleEn":"AI product image enhancement","titleAr":"تحسين صور المنتجات بالذكاء الاصطناعي","descriptionEn":"Enhancement of up to five supplied product photos for an online store or campaign.","descriptionAr":"تحسين خمس صور منتجات يقدّمها العميل لعرضها في المتجر أو الحملات الإعلانية.","price":15,"image":"/images/services-v2/ai-product-photography.webp","id":"svc-ai-product-photography","category":"AI","valueEn":"Enhancement of up to five supplied product photos for an online store or campaign.","valueAr":"تحسين خمس صور منتجات يقدّمها العميل لعرضها في المتجر أو الحملات الإعلانية.","currency":"JOD","billingType":"once","timelineEn":"Within 2 business days","timelineAr":"خلال يومي عمل","bestForEn":"Small businesses and digital projects","bestForAr":"المشاريع والأعمال الصغيرة","featuresEn":["Enhancement of up to five supplied product photos for an online store or campaign."],"featuresAr":["تحسين خمس صور منتجات يقدّمها العميل لعرضها في المتجر أو الحملات الإعلانية."],"processEn":["Submit requirements","Review","Deliver"],"processAr":["إرسال المتطلبات","المراجعة","التسليم"]},
-{"slug":"website-audit","group":"web","titleEn":"Website performance review","titleAr":"فحص وتحليل أداء الموقع","descriptionEn":"A practical review of page speed, mobile usability and basic SEO with prioritized recommendations.","descriptionAr":"مراجعة سرعة الموقع وتجربة الهاتف وأساسيات تحسين محركات البحث مع توصيات مرتبة حسب الأولوية.","price":25,"image":"/images/services-v2/website-audit.webp","id":"svc-website-audit","category":"Web","valueEn":"A practical review of page speed, mobile usability and basic SEO with prioritized recommendations.","valueAr":"مراجعة سرعة الموقع وتجربة الهاتف وأساسيات تحسين محركات البحث مع توصيات مرتبة حسب الأولوية.","currency":"JOD","billingType":"once","timelineEn":"Within 2 business days","timelineAr":"خلال يومي عمل","bestForEn":"Small businesses and digital projects","bestForAr":"المشاريع والأعمال الصغيرة","featuresEn":["A practical review of page speed, mobile usability and basic SEO with prioritized recommendations."],"featuresAr":["مراجعة سرعة الموقع وتجربة الهاتف وأساسيات تحسين محركات البحث مع توصيات مرتبة حسب الأولوية."],"processEn":["Submit requirements","Review","Deliver"],"processAr":["إرسال المتطلبات","المراجعة","التسليم"]},
+{"slug":"digital-brief","group":"design","titleEn":"Digital project starter brief","titleAr":"ملف تخطيط مشروع رقمي","descriptionEn":"A concise downloadable project-planning checklist for your next website, campaign or app. Delivered manually by NOVARA after order confirmation.","descriptionAr":"قائمة تحقق مختصرة لتخطيط موقع أو حملة أو تطبيق، تُرسل يدوياً من نوفارا بعد تأكيد الطلب.","price":1,"image":"/images/services-v3/digital-brief.webp","id":"svc-digital-brief","category":"Design","valueEn":"A concise downloadable project-planning checklist for your next website, campaign or app. Delivered manually by NOVARA after order confirmation.","valueAr":"قائمة تحقق مختصرة لتخطيط موقع أو حملة أو تطبيق، تُرسل يدوياً من نوفارا بعد تأكيد الطلب.","currency":"JOD","billingType":"once","timelineEn":"Within 2 business days","timelineAr":"خلال يومي عمل","bestForEn":"Small businesses and digital projects","bestForAr":"المشاريع والأعمال الصغيرة","featuresEn":["A concise downloadable project-planning checklist for your next website, campaign or app. Delivered manually by NOVARA after order confirmation."],"featuresAr":["قائمة تحقق مختصرة لتخطيط موقع أو حملة أو تطبيق، تُرسل يدوياً من نوفارا بعد تأكيد الطلب."],"processEn":["Submit requirements","Review","Deliver"],"processAr":["إرسال المتطلبات","المراجعة","التسليم"]},
+{"slug":"whatsapp-order-page","group":"web","titleEn":"WhatsApp ordering page","titleAr":"صفحة طلبات واتساب","descriptionEn":"A mobile-friendly branded menu or service page with direct WhatsApp ordering.","descriptionAr":"صفحة احترافية متوافقة مع الهاتف لعرض المنيو أو الخدمات واستقبال الطلبات عبر واتساب.","price":49,"image":"/images/services-v3/whatsapp-order-page.webp","id":"svc-whatsapp-order-page","category":"Web","valueEn":"A mobile-friendly branded menu or service page with direct WhatsApp ordering.","valueAr":"صفحة احترافية متوافقة مع الهاتف لعرض المنيو أو الخدمات واستقبال الطلبات عبر واتساب.","currency":"JOD","billingType":"once","timelineEn":"Within 2 business days","timelineAr":"خلال يومي عمل","bestForEn":"Small businesses and digital projects","bestForAr":"المشاريع والأعمال الصغيرة","featuresEn":["A mobile-friendly branded menu or service page with direct WhatsApp ordering."],"featuresAr":["صفحة احترافية متوافقة مع الهاتف لعرض المنيو أو الخدمات واستقبال الطلبات عبر واتساب."],"processEn":["Submit requirements","Review","Deliver"],"processAr":["إرسال المتطلبات","المراجعة","التسليم"]},
+{"slug":"ai-product-photography","group":"ai","titleEn":"AI product image enhancement","titleAr":"تحسين صور المنتجات بالذكاء الاصطناعي","descriptionEn":"Enhancement of up to five supplied product photos for an online store or campaign.","descriptionAr":"تحسين خمس صور منتجات يقدّمها العميل لعرضها في المتجر أو الحملات الإعلانية.","price":15,"image":"/images/services-v3/ai-product-photography.webp","id":"svc-ai-product-photography","category":"AI","valueEn":"Enhancement of up to five supplied product photos for an online store or campaign.","valueAr":"تحسين خمس صور منتجات يقدّمها العميل لعرضها في المتجر أو الحملات الإعلانية.","currency":"JOD","billingType":"once","timelineEn":"Within 2 business days","timelineAr":"خلال يومي عمل","bestForEn":"Small businesses and digital projects","bestForAr":"المشاريع والأعمال الصغيرة","featuresEn":["Enhancement of up to five supplied product photos for an online store or campaign."],"featuresAr":["تحسين خمس صور منتجات يقدّمها العميل لعرضها في المتجر أو الحملات الإعلانية."],"processEn":["Submit requirements","Review","Deliver"],"processAr":["إرسال المتطلبات","المراجعة","التسليم"]},
+{"slug":"website-audit","group":"web","titleEn":"Website performance review","titleAr":"فحص وتحليل أداء الموقع","descriptionEn":"A practical review of page speed, mobile usability and basic SEO with prioritized recommendations.","descriptionAr":"مراجعة سرعة الموقع وتجربة الهاتف وأساسيات تحسين محركات البحث مع توصيات مرتبة حسب الأولوية.","price":25,"image":"/images/services-v3/website-audit.webp","id":"svc-website-audit","category":"Web","valueEn":"A practical review of page speed, mobile usability and basic SEO with prioritized recommendations.","valueAr":"مراجعة سرعة الموقع وتجربة الهاتف وأساسيات تحسين محركات البحث مع توصيات مرتبة حسب الأولوية.","currency":"JOD","billingType":"once","timelineEn":"Within 2 business days","timelineAr":"خلال يومي عمل","bestForEn":"Small businesses and digital projects","bestForAr":"المشاريع والأعمال الصغيرة","featuresEn":["A practical review of page speed, mobile usability and basic SEO with prioritized recommendations."],"featuresAr":["مراجعة سرعة الموقع وتجربة الهاتف وأساسيات تحسين محركات البحث مع توصيات مرتبة حسب الأولوية."],"processEn":["Submit requirements","Review","Deliver"],"processAr":["إرسال المتطلبات","المراجعة","التسليم"]},
   {
     id: "svc-social", slug: "social-media-management", group: "social", feature: true,
-    category: "Social & Growth", image: "/images/services-v2/social-media-management.webp",
+    category: "Social & Growth", image: "/images/services-v3/social-media-management.webp",
     titleEn: "Social Media Management", titleAr: "إدارة منصات التواصل",
     valueEn: "A managed presence that reports against results you can bank, not reach you cannot spend.",
     valueAr: "حضور مُدار يقدّم تقاريره بنتائج يمكنك الاعتماد عليها، لا بانتشار لا يمكنك إنفاقه.",
@@ -49,7 +49,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "svc-marketing", slug: "digital-marketing", group: "social",
-    category: "Social & Growth", image: "/images/services-v2/digital-marketing.webp",
+    category: "Social & Growth", image: "/images/services-v3/digital-marketing.webp",
     titleEn: "Digital Marketing", titleAr: "التسويق الرقمي والإعلانات",
     valueEn: "Paid campaigns measured by cost per qualified lead, optimised weekly.",
     valueAr: "حملات مدفوعة تُقاس بتكلفة العميل المحتمل المؤهَّل، وتُحسَّن أسبوعياً.",
@@ -65,7 +65,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "svc-graphic", slug: "graphic-design", group: "design",
-    category: "Design & Branding", image: "/images/services-v2/graphic-design.webp",
+    category: "Design & Branding", image: "/images/services-v3/graphic-design.webp",
     titleEn: "Graphic Design", titleAr: "التصميم الجرافيكي",
     valueEn: "A design retainer that keeps your feed and campaigns consistently on-brand.",
     valueAr: "عقد تصميم شهري يبقي صفحاتك وحملاتك متسقة مع هويتك.",
@@ -80,7 +80,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "svc-branding", slug: "branding", group: "design", feature: true,
-    category: "Design & Branding", image: "/images/services-v2/branding.webp",
+    category: "Design & Branding", image: "/images/services-v3/branding.webp",
     titleEn: "Branding & Visual Identity", titleAr: "الهوية البصرية والبراندينج",
     valueEn: "An identity system with rules, not just a logo file.",
     valueAr: "نظام هوية بقواعد، لا مجرد ملف شعار.",
@@ -95,7 +95,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "svc-video", slug: "ai-video-production", group: "design",
-    category: "Design & Branding", image: "/images/services-v2/ai-video-production.webp",
+    category: "Design & Branding", image: "/images/services-v3/ai-video-production.webp",
     titleEn: "AI Video Production", titleAr: "إنتاج الفيديو الإعلاني بالذكاء الاصطناعي",
     valueEn: "A commercial in two weeks, not two months — AI accelerates, a human signs off.",
     valueAr: "إعلان في أسبوعين لا في شهرين — الذكاء الاصطناعي يسرّع، والبشر يعتمدون.",
@@ -110,7 +110,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "svc-web", slug: "web-development", group: "web", feature: true,
-    category: "Websites & Commerce", image: "/images/services-v2/web-development.webp",
+    category: "Websites & Commerce", image: "/images/services-v3/web-development.webp",
     titleEn: "Web Development", titleAr: "تطوير المواقع",
     valueEn: "Sites measured by qualified enquiries and speed, not page views.",
     valueAr: "مواقع تُقاس بالاستفسارات المؤهَّلة والسرعة لا بالزيارات.",
@@ -125,7 +125,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "svc-ecom", slug: "ecommerce", group: "web", feature: true,
-    category: "Websites & Commerce", image: "/images/services-v2/ecommerce.webp",
+    category: "Websites & Commerce", image: "/images/services-v3/ecommerce.webp",
     titleEn: "E-commerce", titleAr: "التجارة الإلكترونية",
     valueEn: "A store that takes payment on day one, in three steps.",
     valueAr: "متجر يستقبل المدفوعات من اليوم الأول، في ثلاث خطوات.",
@@ -140,7 +140,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "svc-software", slug: "software-development", group: "software", feature: true,
-    category: "Software & Mobile", image: "/images/services-v2/software-development.webp",
+    category: "Software & Mobile", image: "/images/services-v3/software-development.webp",
     titleEn: "Software Development", titleAr: "تطوير البرمجيات",
     valueEn: "Platforms your team can run without us, from day one after handover.",
     valueAr: "منصات يشغّلها فريقك دوننا، منذ اليوم الأول بعد التسليم.",
@@ -155,7 +155,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "svc-mobile", slug: "mobile-app-development", group: "software",
-    category: "Software & Mobile", image: "/images/services-v2/mobile-app-development.webp",
+    category: "Software & Mobile", image: "/images/services-v3/mobile-app-development.webp",
     titleEn: "Mobile App Development", titleAr: "تطوير تطبيقات الجوال",
     valueEn: "Installs that survive the first week, measured by day-7 retention.",
     valueAr: "تنزيلات تصمد بعد الأسبوع الأول، تُقاس بالاحتفاظ في اليوم السابع.",
@@ -170,7 +170,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "svc-ai", slug: "ai-solutions", group: "ai", feature: true,
-    category: "AI & Automation", image: "/images/services-v2/ai-solutions.webp",
+    category: "AI & Automation", image: "/images/services-v3/ai-solutions.webp",
     titleEn: "AI Solutions", titleAr: "حلول الذكاء الاصطناعي",
     valueEn: "AI you can trust in production, because it is measured before it ships.",
     valueAr: "ذكاء اصطناعي تثق به في الإنتاج، لأنه يُقاس قبل إطلاقه.",
@@ -185,7 +185,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "svc-automation", slug: "ai-automation", group: "ai",
-    category: "AI & Automation", image: "/images/services-v2/ai-automation.webp",
+    category: "AI & Automation", image: "/images/services-v3/ai-automation.webp",
     titleEn: "AI Automation", titleAr: "الأتمتة والذكاء الاصطناعي",
     valueEn: "Operations freed from manual data entry, with an honest go / no-go call.",
     valueAr: "عمليات مُحرَّرة من الإدخال اليدوي، بتوصية صريحة بالمضي أو التوقف.",
@@ -200,7 +200,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "svc-cloud", slug: "cloud-solutions", group: "cloud",
-    category: "Cloud & Infrastructure", image: "/images/services-v2/cloud-solutions.webp",
+    category: "Cloud & Infrastructure", image: "/images/services-v3/cloud-solutions.webp",
     titleEn: "Cloud & Infrastructure", titleAr: "الحلول السحابية والبنية التحتية",
     valueEn: "Infrastructure that scales with you and is reproducible from a repository.",
     valueAr: "بنية تحتية تتوسّع معك وقابلة لإعادة الإنشاء من مستودع.",

@@ -372,3 +372,33 @@ body { background: #05070e; }
 .nv-package-card { transition:transform .25s,border-color .25s,box-shadow .25s; }
 .nv-package-card:hover { transform:translateY(-4px); box-shadow:0 20px 40px #12356e35; }
 @media(prefers-reduced-motion:reduce){.nv-package-card:hover {transform:none!important}}
+
+/* Warm, editorial service imagery and a light canvas to complement the dark NOVARA identity. */
+.nv-service-showcase,.nv-catalog-light {
+  --color-text:#142039;--color-text-muted:#4d5b70;--color-text-dim:#617086;--color-brand-light:#245ed8;--color-brand-2:#214ea8;--border-hairline:#263d691c;--nv-edge:#3b4c6d25;
+  color:#142039;
+  background:radial-gradient(ellipse at 8% 0%,#f8dfc9a3 0%,transparent 37%),radial-gradient(ellipse at 96% 40%,#c3e9e345 0%,transparent 36%),#f7f5ef;
+}
+.nv-service-showcase .nv-service-card.card,.nv-catalog-light .nv-service-card.card {border-color:#d8dce3;background:#fff;box-shadow:0 16px 45px #2c3a6110;}
+.nv-service-showcase .nv-service-card:hover,.nv-catalog-light .nv-service-card:hover,.nv-service-showcase .nv-service-card:focus-within,.nv-catalog-light .nv-service-card:focus-within {border-color:#5d8ae3;box-shadow:0 20px 48px #314b7829;}
+.nv-service-showcase .nv-service-content h3,.nv-catalog-light .nv-service-content h3{color:#17223a;}
+.nv-service-showcase .nv-service-summary,.nv-catalog-light .nv-service-summary{color:#4d5b70;}
+.nv-service-showcase .nv-service-price span,.nv-catalog-light .nv-service-price span{color:#69758a;}
+.nv-service-showcase .nv-service-price strong,.nv-catalog-light .nv-service-price strong{color:#1d55c3;}
+.nv-service-showcase .nv-service-timeline,.nv-catalog-light .nv-service-timeline{color:#5c697e;}
+.nv-service-showcase .nv-service-more,.nv-catalog-light .nv-service-more{background:#f3f6fc;color:#244a91;border:1px solid #cdd8ea;}
+.nv-service-showcase .nv-service-card:hover .nv-service-more,.nv-catalog-light .nv-service-card:hover .nv-service-more,.nv-service-showcase .nv-service-card:focus-within .nv-service-more,.nv-catalog-light .nv-service-card:focus-within .nv-service-more{background:#e4edff;border-color:#94b4f6;}
+.nv-service-card .nv-service-shade {background:linear-gradient(180deg,#0207112b 0%,transparent 28%,transparent 100%);}
+.nv-service-card .nv-service-category {background:#fffffff0;border-color:#ffffff9c;color:#263852;box-shadow:0 3px 12px #17213524;}
+.nv-service-card .nv-service-corner {background:#ffffffec;border:1px solid #fff;color:#244c99;box-shadow:0 3px 12px #17213524;}
+.nv-service-card:hover .nv-service-corner,.nv-service-card:focus-within .nv-service-corner{color:white;background:#2867e6;border-color:#2867e6;}
+.nv-catalog-light .nv-service-jump{border-color:#253b6424;}
+.nv-catalog-light .btn-secondary{background:#fff;border-color:#b8c8e1;color:#233b62;}
+.nv-catalog-light .btn-secondary:hover{background:#e8f0fc;border-color:#739fe9;}
+.nv-catalog-light .card{background:#fff;border-color:#d8dce3;box-shadow:0 16px 40px #2b456915;}
+.nv-catalog-light .card a:hover{color:#124cc3;}
+.nv-catalog-light .btn-ghost{color:#2157c3;}
+.nv-service-showcase .t-label,.nv-catalog-light .t-label{color:#2455b1;}
+.nv-service-showcase .t-section,.nv-catalog-light .t-section{color:#17223a;}
+.nv-service-detail-head{background:radial-gradient(ellipse at 80% 0%,#d0803e20,transparent 58%),radial-gradient(ellipse at 0% 100%,#184d8b35,transparent 64%),#080d18;}
+.nv-package-card .ratio-16-9 {background:#e9e1d7;}

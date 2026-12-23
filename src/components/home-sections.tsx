@@ -53,12 +53,14 @@ export async function FeaturedServices() {
   const t = await getTranslations("featuredServices");
   const featured = (await getPublicServices()).filter((s) => s.feature).slice(0, 6);
   return (
-    <section id="services" className="container-x section nv-featured-services">
+    <section id="services" className="section nv-featured-services nv-service-showcase">
+      <div className="container-x">
       <SectionHeading eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
       <div className="nv-service-grid mt-12 grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
         {featured.map((s, i) => <ServiceCard key={s.slug} service={s} index={i} />)}
       </div>
-      <Reveal className="mt-14 text-center"><Link href="/services" className="btn btn-secondary btn-lg group">{t("viewAll")}<ArrowRight className="flip-rtl size-4 transition-transform group-hover:translate-x-1" aria-hidden /></Link></Reveal>
+      <Reveal className="mt-14 text-center"><Link href="/services" className="btn btn-primary btn-lg group">{t("viewAll")}<ArrowRight className="flip-rtl size-4 transition-transform group-hover:translate-x-1" aria-hidden /></Link></Reveal>
+      </div>
     </section>
   );
 }

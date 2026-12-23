@@ -15,7 +15,7 @@ export function PackageCard({ pkg }: { pkg: Package }) {
     <article className="nv-package-card card group flex h-full flex-col overflow-hidden transition-colors hover:border-[var(--color-border-strong)]">
       <Link href={`/store/${pkg.slug}`} className="relative block">
         <div className="ratio-16-9 relative overflow-hidden">
-          <Image unoptimized={pkg.image.startsWith("/images/services-v2/")} src={pkg.image} alt={pkgTitle(pkg, locale)} fill loading="lazy" sizes="(max-width:768px) 100vw, 33vw"
+          <Image unoptimized={pkg.image.startsWith("/images/services-v3/")} src={pkg.image} alt={pkgTitle(pkg, locale)} fill loading="lazy" sizes="(max-width:768px) 100vw, 33vw"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg-elev)] via-[var(--color-bg-elev)]/20 to-transparent" />
           <span className="absolute start-4 top-4 rounded-full border border-white/12 bg-black/50 px-3 py-1.5 text-[13px] text-[var(--color-brand-light)] backdrop-blur">{pkg.category}</span>
