@@ -18,12 +18,18 @@ jobs:
       ENABLE_BANK_TRANSFER: "false"
       AUTH_SECRET: ci-placeholder-not-a-real-secret-123456789
       ORDER_ACCESS_SECRET: ci-placeholder-not-a-real-secret-123456789
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/novara
+      DIRECT_URL: postgresql://ci:ci@localhost:5432/novara
+      MAIL_FROM: hello@example.invalid
+      CONTACT_TO_EMAIL: hello@example.invalid
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: '24.24.0'
           cache: npm
+      - name: Verify pinned npm version
+        run: test "$(npm --version)" = 11.21.3
       - run: npm ci
       - name: Install adapter in temporary CI checkout
         run: npm install --no-save --package-lock=false --ignore-scripts @opennextjs/cloudflare wrangler
