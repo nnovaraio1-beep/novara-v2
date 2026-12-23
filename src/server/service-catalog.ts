@@ -24,9 +24,16 @@ export const getPublicServices = cache(async (): Promise<Service[]> => {
     const base = defaults.get(r.slug);
     const group = validGroup(r.categoryKey) ? r.categoryKey : base?.group ?? "web";
     const billingType = r.billingType === "monthly" || r.billingType === "custom" ? r.billingType : "once";
+    const storedImage = serviceImagePath(r.imageId);
+    // Migrate only the old bundled defaults; preserve custom/admin-uploaded or external images.
+    const legacyImage = r.slug === "digital-brief" ? "/images/services/graphic-design.webp"
+      : r.slug === "whatsapp-order-page" || r.slug === "website-audit" ? "/images/services/web-development.webp"
+      : r.slug === "ai-product-photography" ? "/images/services/ai-solutions.webp"
+      : `/images/services/${r.slug}.webp`;
+    const image = base && (!storedImage || storedImage === legacyImage) ? base.image : storedImage ?? "/images/services-v2/web-development.webp";
     return {
       id: r.id, slug: r.slug, group, category: groupTitles[group].en,
-      image: serviceImagePath(r.imageId) ?? base?.image ?? "/images/services/web-development.webp",
+      image,
       titleEn: r.titleEn, titleAr: r.titleAr,
       valueEn: r.valueEn || r.descriptionEn, valueAr: r.valueAr || r.descriptionAr,
       descriptionEn: r.descriptionEn, descriptionAr: r.descriptionAr,

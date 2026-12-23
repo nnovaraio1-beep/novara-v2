@@ -21,7 +21,7 @@ export interface Package {
 
 export const PACKAGES: Package[] = [
   {
-    id: "pkg-social-start", slug: "social-start", category: "social-monthly", image: "/images/services/social-media-management.webp",
+    id: "pkg-social-start", slug: "social-start", category: "social-monthly", image: "/images/services-v2/social-media-management.webp",
     titleEn: "Social Start", titleAr: "باقة الانطلاقة",
     descriptionEn: "A consistent, managed presence on two platforms with a monthly plan and report.", descriptionAr: "حضور مُدار ومنتظم على منصّتين بخطة وتقرير شهريين.",
     price: 250, currency: "JOD", billingType: "monthly",
@@ -38,7 +38,7 @@ export const PACKAGES: Package[] = [
     revisionsEn: "1 per design", revisionsAr: "مراجعة لكل تصميم",
   },
   {
-    id: "pkg-social-growth", slug: "social-growth-design", category: "social-monthly", image: "/images/services/graphic-design.webp",
+    id: "pkg-social-growth", slug: "social-growth-design", category: "social-monthly", image: "/images/services-v2/graphic-design.webp",
     titleEn: "Social Growth + Design", titleAr: "باقة النمو الإبداعي",
     descriptionEn: "Three platforms with professionally designed posts, carousels and a content strategy.", descriptionAr: "ثلاث منصّات بمنشورات مصمَّمة احترافياً ودوّارات واستراتيجية محتوى.",
     price: 450, currency: "JOD", billingType: "monthly",
@@ -56,7 +56,7 @@ export const PACKAGES: Package[] = [
     popular: true,
   },
   {
-    id: "pkg-social-complete", slug: "complete-social-presence", category: "social-monthly", image: "/images/services/ai-video-production.webp",
+    id: "pkg-social-complete", slug: "complete-social-presence", category: "social-monthly", image: "/images/services-v2/ai-video-production.webp",
     titleEn: "Complete Social Presence", titleAr: "باقة الحضور المتكامل",
     descriptionEn: "Four platforms plus short AI advertising videos, voice-over and subtitles.", descriptionAr: "أربع منصّات مع فيديوهات إعلانية قصيرة بالذكاء الاصطناعي وتعليق صوتي وترجمة.",
     price: 750, currency: "JOD", billingType: "monthly",
@@ -73,7 +73,7 @@ export const PACKAGES: Package[] = [
     revisionsEn: "2 per design or video", revisionsAr: "مراجعتان لكل تصميم أو فيديو",
   },
   {
-    id: "pkg-social-performance", slug: "social-performance", category: "social-monthly", image: "/images/services/digital-marketing.webp",
+    id: "pkg-social-performance", slug: "social-performance", category: "social-monthly", image: "/images/services-v2/digital-marketing.webp",
     titleEn: "Social Performance", titleAr: "باقة الأداء والإعلانات",
     descriptionEn: "Everything in Complete Social Presence plus paid campaign management and lead generation.", descriptionAr: "كل ما في باقة الحضور المتكامل مع إدارة الحملات المدفوعة وجذب العملاء المحتملين.",
     price: 1100, currency: "JOD", billingType: "monthly",
@@ -91,7 +91,7 @@ export const PACKAGES: Package[] = [
     noteEn: "Advertising spend is not included in the package price.", noteAr: "الإنفاق الإعلاني غير مشمول في سعر الباقة.",
   },
   {
-    id: "pkg-social-enterprise", slug: "enterprise-social", category: "enterprise", image: "/images/services/ai-automation.webp",
+    id: "pkg-social-enterprise", slug: "enterprise-social", category: "enterprise", image: "/images/services-v2/ai-automation.webp",
     titleEn: "Enterprise Social Management", titleAr: "باقة المؤسسات",
     descriptionEn: "Unlimited custom strategy for multi-brand and multi-branch organisations, with a dedicated account manager.", descriptionAr: "استراتيجية مخصّصة بلا حدود للمؤسسات متعددة العلامات والفروع، مع مدير حساب مخصّص.",
     price: null, currency: "JOD", billingType: "custom",
@@ -104,7 +104,7 @@ export const PACKAGES: Package[] = [
     revisionsEn: "Unlimited scope", revisionsAr: "نطاق مفتوح",
   },
   {
-    id: "pkg-design-kit", slug: "social-design-kit", category: "social-design", image: "/images/services/graphic-design.webp",
+    id: "pkg-design-kit", slug: "social-design-kit", category: "social-design", image: "/images/services-v2/graphic-design.webp",
     titleEn: "Social Media Design Kit", titleAr: "حقيبة تصاميم التواصل",
     descriptionEn: "Templates and layouts for teams posting in-house.", descriptionAr: "قوالب وتخطيطات للفرق التي تنشر داخلياً.",
     price: 900, currency: "JOD", billingType: "once",
@@ -114,7 +114,7 @@ export const PACKAGES: Package[] = [
     featuresAr: ["قوالب منشورات وقصص", "تخطيطات دوّارة", "نظام أغلفة الريلز", "ملفات مصدرية قابلة للتعديل"],
   },
   {
-    id: "pkg-video-pack", slug: "ai-video-pack", category: "social-video", image: "/images/services/ai-video-production.webp",
+    id: "pkg-video-pack", slug: "ai-video-pack", category: "social-video", image: "/images/services-v2/ai-video-production.webp",
     titleEn: "AI Video Pack", titleAr: "حزمة الفيديو بالذكاء الاصطناعي",
     descriptionEn: "Four AI-produced advertising videos with bilingual voice-over and subtitles.", descriptionAr: "أربعة فيديوهات إعلانية بالذكاء الاصطناعي بتعليق صوتي وترجمة بلغتين.",
     price: 1200, currency: "JOD", billingType: "once",
@@ -124,7 +124,7 @@ export const PACKAGES: Package[] = [
     featuresAr: ["4 فيديوهات إعلانية بالذكاء الاصطناعي", "تعليق صوتي بلغتين", "ترجمة ونسخ للريلز", "نص ولوحة قصصية"],
   },
   {
-    id: "pkg-logo", slug: "logo-starter", category: "branding", image: "/images/services/branding.webp",
+    id: "pkg-logo", slug: "logo-starter", category: "branding", image: "/images/services-v2/branding.webp",
     titleEn: "Logo Starter", titleAr: "باقة الشعار",
     descriptionEn: "A mark to launch with — three directions, bilingual, with source files.", descriptionAr: "علامة للانطلاق — ثلاثة اتجاهات، بلغتين، مع الملفات المصدرية.",
     price: 600, currency: "JOD", billingType: "once",
@@ -134,7 +134,7 @@ export const PACKAGES: Package[] = [
     featuresAr: ["ثلاثة اتجاهات للشعار", "علامة نصية بلغتين", "أساسيات الألوان والخطوط", "الملفات المصدرية مشمولة"],
   },
   {
-    id: "pkg-brand-identity", slug: "brand-identity", category: "branding", image: "/images/services/branding.webp",
+    id: "pkg-brand-identity", slug: "brand-identity", category: "branding", image: "/images/services-v2/branding.webp",
     titleEn: "Brand Identity", titleAr: "الهوية البصرية",
     descriptionEn: "A complete identity system with packaging mockups and usage guidelines.", descriptionAr: "نظام هوية كامل بنماذج تغليف وإرشادات استخدام.",
     price: 2400, currency: "JOD", billingType: "once",
@@ -145,7 +145,7 @@ export const PACKAGES: Package[] = [
     popular: true,
   },
   {
-    id: "pkg-brand-launch", slug: "complete-brand-launch", category: "branding", image: "/images/services/branding.webp",
+    id: "pkg-brand-launch", slug: "complete-brand-launch", category: "branding", image: "/images/services-v2/branding.webp",
     titleEn: "Complete Brand Launch", titleAr: "إطلاق العلامة المتكامل",
     descriptionEn: "A full identity plus the launch campaign and video to introduce it.", descriptionAr: "هوية كاملة مع حملة الإطلاق والفيديو لتقديمها.",
     price: 4800, currency: "JOD", billingType: "once",
@@ -155,7 +155,7 @@ export const PACKAGES: Package[] = [
     featuresAr: ["نظام هوية بصرية كامل", "تصاميم حملة الإطلاق", "حقيبة تصاميم التواصل", "فيديو الإطلاق"],
   },
   {
-    id: "pkg-landing", slug: "landing-page", category: "website", image: "/images/services/web-development.webp",
+    id: "pkg-landing", slug: "landing-page", category: "website", image: "/images/services-v2/web-development.webp",
     titleEn: "Landing Page", titleAr: "صفحة هبوط",
     descriptionEn: "One bilingual page built around a single conversion goal.", descriptionAr: "صفحة واحدة بلغتين مبنية حول هدف تحويل واحد.",
     price: 900, currency: "JOD", billingType: "once",
@@ -165,7 +165,7 @@ export const PACKAGES: Package[] = [
     featuresAr: ["صفحة واحدة بلغتين", "نموذج جذب العملاء", "إعداد التحليلات والبكسل", "هدف تحميل أقل من ثانية"],
   },
   {
-    id: "pkg-corporate", slug: "corporate-website", category: "website", image: "/images/services/web-development.webp",
+    id: "pkg-corporate", slug: "corporate-website", category: "website", image: "/images/services-v2/web-development.webp",
     titleEn: "Corporate Website", titleAr: "موقع الشركة",
     descriptionEn: "Up to twelve bilingual pages with a CMS your team can run.", descriptionAr: "حتى اثنتي عشرة صفحة بلغتين بنظام محتوى يديره فريقك.",
     price: 3200, currency: "JOD", billingType: "once",
@@ -176,7 +176,7 @@ export const PACKAGES: Package[] = [
     popular: true,
   },
   {
-    id: "pkg-ecom-starter", slug: "ecommerce-starter", category: "ecommerce", image: "/images/services/ecommerce.webp",
+    id: "pkg-ecom-starter", slug: "ecommerce-starter", category: "ecommerce", image: "/images/services-v2/ecommerce.webp",
     titleEn: "E-commerce Starter", titleAr: "متجر البداية",
     descriptionEn: "A first storefront taking payment on day one.", descriptionAr: "أول متجر يستقبل المدفوعات من اليوم الأول.",
     price: 5600, currency: "JOD", billingType: "once",
@@ -186,7 +186,7 @@ export const PACKAGES: Package[] = [
     featuresAr: ["كتالوج وسلة وإتمام شراء", "مدفوعات محلية وبطاقات", "قواعد الضريبة والشحن", "لوحة تحكم"],
   },
   {
-    id: "pkg-ecom-pro", slug: "ecommerce-professional", category: "ecommerce", image: "/images/services/ecommerce.webp",
+    id: "pkg-ecom-pro", slug: "ecommerce-professional", category: "ecommerce", image: "/images/services-v2/ecommerce.webp",
     titleEn: "E-commerce Professional", titleAr: "المتجر الاحترافي",
     descriptionEn: "Multi-market stores with real operations, multi-currency and fulfilment.", descriptionAr: "متاجر متعددة الأسواق بعمليات فعلية وعملات متعددة وتوصيل.",
     price: 9800, currency: "JOD", billingType: "once",
@@ -196,7 +196,7 @@ export const PACKAGES: Package[] = [
     featuresAr: ["كل ما في متجر البداية", "عملات ولغات متعددة", "المخزون والتوصيل", "مسار تحليلات التحويل"],
   },
   {
-    id: "pkg-chatbot", slug: "ai-chatbot", category: "ai-software", image: "/images/services/ai-solutions.webp",
+    id: "pkg-chatbot", slug: "ai-chatbot", category: "ai-software", image: "/images/services-v2/ai-solutions.webp",
     titleEn: "AI Chatbot", titleAr: "روبوت محادثة ذكي",
     descriptionEn: "Retrieval over your own documents, evaluated before launch, with human escalation.", descriptionAr: "استرجاع من مستنداتك، مُقيَّم قبل الإطلاق، مع تصعيد بشري.",
     price: 2800, currency: "JOD", billingType: "once",
@@ -206,7 +206,7 @@ export const PACKAGES: Package[] = [
     featuresAr: ["استرجاع من مستنداتك", "مجموعة تقييم قبل الإطلاق", "تصعيد إلى موظف بشري", "دعم بالعربية والإنجليزية"],
   },
   {
-    id: "pkg-automation", slug: "ai-automation-pkg", category: "ai-software", image: "/images/services/ai-automation.webp",
+    id: "pkg-automation", slug: "ai-automation-pkg", category: "ai-software", image: "/images/services-v2/ai-automation.webp",
     titleEn: "AI Automation", titleAr: "الأتمتة بالذكاء الاصطناعي",
     descriptionEn: "One workflow automated end to end, with a baseline measured first.", descriptionAr: "أتمتة سير عمل واحد كاملاً، بخط أساس يُقاس أولاً.",
     price: 4200, currency: "JOD", billingType: "once",
@@ -217,7 +217,7 @@ export const PACKAGES: Package[] = [
     popular: true,
   },
   {
-    id: "pkg-custom-software", slug: "custom-software", category: "ai-software", image: "/images/services/software-development.webp",
+    id: "pkg-custom-software", slug: "custom-software", category: "ai-software", image: "/images/services-v2/software-development.webp",
     titleEn: "Custom Software", titleAr: "برمجيات مخصّصة",
     descriptionEn: "A platform built to be owned, handed over with documentation and training.", descriptionAr: "منصة تُبنى لتملكها، تُسلَّم بوثائق وتدريب.",
     price: 7800, currency: "JOD", billingType: "once",
@@ -227,7 +227,7 @@ export const PACKAGES: Package[] = [
     featuresAr: ["استكشاف ونمذجة النطاق", "معمارية نظيفة واختبارات", "تكامل مستمر ورصد", "تدريب الفريق عند التسليم"],
   },
   {
-    id: "pkg-enterprise-system", slug: "enterprise-system", category: "enterprise", image: "/images/services/cloud-solutions.webp",
+    id: "pkg-enterprise-system", slug: "enterprise-system", category: "enterprise", image: "/images/services-v2/cloud-solutions.webp",
     titleEn: "Enterprise System", titleAr: "نظام مؤسسي",
     descriptionEn: "Scoped individually for multi-team organisations with compliance needs.", descriptionAr: "يُحدَّد بشكل فردي للمؤسسات متعددة الفرق ذات متطلبات امتثال.",
     price: null, currency: "JOD", billingType: "custom",

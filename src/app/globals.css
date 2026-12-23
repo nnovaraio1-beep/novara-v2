@@ -285,3 +285,90 @@ body { background: #05070e; }
 
 /* Keep the Latin brand signature on the artwork side in Arabic. */
 [dir=rtl] .nv-hero-caption { left: clamp(20px,4vw,74px); right: auto; }
+
+/* NOVARA editorial finish: service imagery, detail pages and accessible interactions. */
+.nv-site-shell { min-height:100vh; font-family:var(--font-body); }
+.nv-site-shell[dir="rtl"] { font-family:var(--font-arabic),system-ui,sans-serif; line-height:1.85; }
+.nv-site-shell[dir="ltr"] { --font-display:var(--font-manrope),system-ui,sans-serif; --font-body:var(--font-manrope),system-ui,sans-serif; font-family:var(--font-body); line-height:1.65; }
+.nv-featured-services { scroll-margin-top:85px; }
+.nv-service-card.card { position:relative; overflow:hidden; height:100%; background:linear-gradient(160deg,#131d30 0%,#0b111e 55%,#080e1a 100%); border:1px solid #839cc22a; box-shadow:0 20px 50px #0004; transition:border-color .3s,transform .3s,box-shadow .3s; }
+.nv-service-card.card:hover,.nv-service-card:focus-within { border-color:#76aaff87; transform:translateY(-5px); box-shadow:0 18px 60px #1348a329; }
+.nv-service-card .nv-service-link { display:flex; flex-direction:column; height:100%; text-decoration:none; color:inherit; }
+.nv-service-card .nv-service-link:hover { color:inherit; }
+.nv-service-visual { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:16/10; background:#101a2b; }
+.nv-service-photo { object-fit:cover; object-position:center; transition:transform .7s cubic-bezier(.2,.75,.2,1); }
+.nv-service-card:hover .nv-service-photo,.nv-service-card:focus-within .nv-service-photo { transform:scale(1.055); }
+.nv-service-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(0deg,#0d152567 0%,transparent 32%),linear-gradient(180deg,#06091675 0%,transparent 30%); }
+.nv-service-category { position:absolute; top:16px; inset-inline-start:16px; max-width:calc(100% - 86px); font-size:11px; line-height:1.5; color:#e0ecff; font-weight:650; background:#050b17bc; border:1px solid #adc9fb38; border-radius:8px; padding:7px 10px; backdrop-filter:blur(12px); }
+.nv-service-corner { position:absolute; inset-inline-end:16px; top:16px; width:42px; height:42px; border:1px solid #c0dbff59; background:#070d1cb8; border-radius:50%; display:grid; place-items:center; color:white; transition:background .3s,border-color .3s,transform .3s; }
+.nv-service-card:hover .nv-service-corner,.nv-service-card:focus-within .nv-service-corner { background:#3478ff; border-color:#a4caff; transform:translateY(-2px); }
+.nv-service-content { padding:24px; display:flex; flex-direction:column; flex:1; min-width:0; }
+.nv-service-content h3 { font-family:var(--font-display); font-size:clamp(1.24rem,1.75vw,1.52rem); line-height:1.35; font-weight:800; letter-spacing:-.018em; }
+.nv-site-shell[dir="rtl"] .nv-service-content h3 { letter-spacing:0; }
+.nv-service-summary { margin-top:10px; min-height:3.4em; color:#adbed5; font-size:14px; line-height:1.7; }
+.nv-service-meta { border-top:1px solid var(--nv-edge); margin-top:auto; padding-top:19px; display:flex; flex-wrap:wrap; gap:14px 18px; align-items:flex-end; justify-content:space-between; }
+.nv-service-summary + .nv-service-meta { margin-top:auto; }
+.nv-service-summary { margin-bottom:22px; }
+.nv-service-price { min-width:0; }
+.nv-service-price span { display:block; font-size:12px; color:#94a6bf; line-height:1.5; }
+.nv-service-price strong { display:block; color:#92bcff; font-size:clamp(1.12rem,1.45vw,1.42rem); font-weight:800; line-height:1.4; margin-top:3px; overflow-wrap:anywhere; }
+.nv-service-timeline { display:flex; align-items:center; gap:6px; font-size:12px; color:#a7b7cc; max-width:100%; }
+.nv-service-more { display:flex; justify-content:space-between; align-items:center; border:1px solid #779ad83a; border-radius:10px; padding:10px 14px; margin-top:20px; color:#dce9ff; font-size:13px; font-weight:750; transition:background .25s,border-color .25s; }
+.nv-service-card:hover .nv-service-more,.nv-service-card:focus-within .nv-service-more { background:#245dc53b; border-color:#6399fa7a; }
+.nv-service-detail-head { background:radial-gradient(ellipse at 80% 10%,#1b346b4f,transparent 68%),#080d18; border-bottom:1px solid var(--nv-edge); }
+.nv-service-detail-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:clamp(24px,4vw,65px); align-items:center; padding-block:64px; }
+.nv-detail-copy { min-width:0; }
+.nv-detail-copy .t-hero { font-size:clamp(2.35rem,4.6vw,4.75rem); line-height:1.12; letter-spacing:-.04em; }
+.nv-site-shell[dir="rtl"] .nv-detail-copy .t-hero { letter-spacing:0;line-height:1.32; }
+.nv-detail-breadcrumb { display:flex; flex-wrap:wrap; gap:9px; color:#b5c7df; font-size:13px; margin-bottom:30px; }
+.nv-detail-breadcrumb a { color:#91b9ff; }
+.nv-detail-breadcrumb a:hover { text-decoration:underline; }
+.nv-detail-art { position:relative; aspect-ratio:16/10; overflow:hidden; border:1px solid #94b5ef30; border-radius:22px; background:#14203a; box-shadow:0 25px 65px #0006; }
+.nv-process { list-style:none; }
+.nv-process-step { position:relative; padding:24px 23px 28px; border:1px solid var(--nv-edge); border-radius:18px; background:linear-gradient(135deg,#13213a,#0a101d); min-width:0; }
+.nv-process-marker { display:flex;align-items:center;gap:14px; margin-bottom:24px; }
+.nv-process-marker::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,#639cff66,transparent); }
+.nv-process-marker span { display:grid;place-items:center; width:52px;height:52px; border-radius:14px; background:#152d50; color:#96c4ff; border:1px solid #8bbaff42; font-size:17px; font-weight:800; }
+.nv-process-step h3 { font-size:20px;font-weight:750; }
+.nv-process-step p { margin-top:10px;color:var(--color-text-muted);font-size:15px;line-height:1.7; }
+.nv-faq { display:grid; gap:10px; }
+.nv-faq-item { border:1px solid var(--nv-edge); border-radius:14px; background:#0b1321; transition:border-color .2s,background .2s; }
+.nv-faq-item[open] { background:#111d32; border-color:#659afa72; }
+.nv-faq-item summary { display:flex; gap:16px; align-items:center; justify-content:space-between; padding:20px 22px; font-size:16px; font-weight:700; line-height:1.55; cursor:pointer; list-style:none; }
+.nv-faq-item summary::-webkit-details-marker { display:none; }
+.nv-faq-icon { display:grid; place-items:center; width:33px; height:33px; border-radius:9px; flex-shrink:0; background:#182741; color:#a9cdff; }
+.nv-faq-icon svg { transition:transform .25s ease; }
+.nv-faq-item[open] .nv-faq-icon svg { transform:rotate(45deg); }
+.nv-faq-item p { color:#b9c8de; padding:0 22px 23px; font-size:15px; line-height:1.8; }
+.nv-footer { background:linear-gradient(180deg,#0b1220,#060a13); }
+.nv-footer-grid { display:grid; grid-template-columns:minmax(220px,1.5fr) repeat(3,minmax(0,1fr)) minmax(170px,1.2fr); gap:clamp(18px,3vw,42px); }
+.nv-footer-logo { width:175px; height:auto; object-fit:contain; max-height:64px; }
+.nv-footer a { overflow-wrap:anywhere; }
+@media(max-width:1023px) {
+ .nv-service-detail-grid { grid-template-columns:1fr; padding-block:48px; }
+ .nv-detail-art { max-height:470px; }
+ .nv-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:38px 24px; }
+ .nv-footer-grid>div:first-child { grid-column:1/-1; }
+}
+@media(max-width:480px) {
+ .nv-service-content {padding:20px;}
+ .nv-service-visual {aspect-ratio:16/10;}
+ .nv-service-category {top:11px;inset-inline-start:11px; max-width:calc(100% - 65px);}
+ .nv-service-corner {top:11px;inset-inline-end:11px;width:36px;height:36px;}
+ .nv-service-summary {min-height:0;}
+ .nv-service-detail-grid {padding-block:32px; gap:25px;}
+ .nv-detail-breadcrumb {margin-bottom:20px;}
+ .nv-detail-art {border-radius:15px;}
+ .nv-faq-item summary {padding:17px;font-size:15px;}
+ .nv-faq-item p {padding:0 17px 18px;}
+ .nv-footer-grid {gap:30px 18px;}
+ .nv-footer-logo {width:148px;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .nv-service-card,.nv-service-photo,.nv-service-card:hover,.nv-service-corner { animation:none!important; transform:none!important; }
+}
+
+.nv-service-jump { padding:24px 0 26px; border-bottom:1px solid var(--nv-edge); }
+.nv-package-card { transition:transform .25s,border-color .25s,box-shadow .25s; }
+.nv-package-card:hover { transform:translateY(-4px); box-shadow:0 20px 40px #12356e35; }
+@media(prefers-reduced-motion:reduce){.nv-package-card:hover {transform:none!important}}

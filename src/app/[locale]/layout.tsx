@@ -24,12 +24,14 @@ export default async function LocaleLayout({
     <NextIntlClientProvider messages={messages}>
       <HtmlLang locale={locale} />
       <CartProvider>
+        <div className="nv-site-shell" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[var(--color-brand)] focus:px-4 focus:py-2 focus:text-white">
           {locale === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}
         </a>
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
+        </div>
       </CartProvider>
     </NextIntlClientProvider>
   );

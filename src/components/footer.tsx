@@ -15,13 +15,13 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="relative overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--color-bg-elev)]">
+    <footer className="nv-footer relative overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--color-bg-elev)]">
       <div className="pointer-events-none absolute -bottom-56 start-1/2 size-[720px] -translate-x-1/2 rounded-full bg-[var(--color-brand)]/8 blur-[150px]" aria-hidden />
       <div className="container-x relative section-sm">
-        <div className="grid gap-14 lg:grid-cols-[1.5fr_repeat(3,1fr)_1.1fr]">
+        <div className="nv-footer-grid">
           <div>
-            <Image src="/brand/novara-logo.png" alt="NOVARA" width={360} height={120} className="h-11 w-auto" sizes="280px" />
-            <p className="mt-6 max-w-[36ch] t-small leading-relaxed text-[var(--color-text-muted)]">{t("blurb")}</p>
+            <Image src="/brand/novara-logo.png" alt="NOVARA" width={360} height={120} className="nv-footer-logo" sizes="280px" />
+            <p className="mt-5 max-w-[36ch] t-small leading-relaxed text-[var(--color-text-muted)]">{t("blurb")}</p>
             <div className="mt-7"><LanguageSwitcher /></div>
           </div>
           {columns.map((col) => (

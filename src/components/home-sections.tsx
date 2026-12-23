@@ -1,7 +1,7 @@
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, Share2, Palette, Film, Globe, ShoppingCart, Cpu, ShieldCheck, Layers3, Languages, Target } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Share2, Palette, Film, Globe, ShoppingCart, Cpu, ShieldCheck, Layers3, Languages, Target, Plus } from "lucide-react";
 import { PROJECTS, projTitle, projSummary } from "@/data/portfolio";
 import { Reveal, SectionHeading } from "./reveal";
 import { ServiceCard } from "./service-card";
@@ -27,7 +27,7 @@ export async function FeaturedWork() {
       </div>
       <div className="nv-work-grid">
         {work.map((p, i) => <Link href={`/portfolio/${p.slug}`} className={`nv-work-card nv-work-${i}`} key={p.slug}>
-          <Image src={p.image} alt={projTitle(p, locale)} fill unoptimized sizes="(max-width: 768px) 100vw, 55vw" className="nv-work-img" />
+          <Image src={p.image} alt={projTitle(p, locale)} fill sizes="(max-width: 768px) 100vw, 55vw" className="nv-work-img" />
           <div className="nv-work-shade" /><div className="nv-work-label">{t("conceptBadge")}</div>
           <div className="nv-work-info"><div><h3>{projTitle(p, locale)}</h3><p>{projSummary(p, locale)}</p></div><span className="nv-work-arrow"><ArrowUpRight className="size-5 flip-rtl" aria-hidden /></span></div>
         </Link>)}
@@ -53,7 +53,7 @@ export async function FeaturedServices() {
   const t = await getTranslations("featuredServices");
   const featured = (await getPublicServices()).filter((s) => s.feature).slice(0, 6);
   return (
-    <section className="container-x section nv-featured-services">
+    <section id="services" className="container-x section nv-featured-services">
       <SectionHeading eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
       <div className="nv-service-grid mt-12 grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
         {featured.map((s, i) => <ServiceCard key={s.slug} service={s} index={i} />)}
@@ -115,11 +115,11 @@ export async function Process() {
   return (
     <section className="container-x section">
       <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
-      <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <ol className="nv-process mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {(["discover", "design", "build", "handover"] as const).map((k, i) => (
-          <Reveal key={k} delay={i * 0.06}><div className="card h-full p-8"><span className="font-[family-name:var(--font-mono)] text-[13px] text-[var(--color-brand-light)]">{String(i + 1).padStart(2, "0")}</span><h3 className="mt-4 text-[19px] font-bold">{t(`${k}.title`)}</h3><p className="mt-3 text-[15px] leading-relaxed text-[var(--color-text-muted)]">{t(`${k}.body`)}</p></div></Reveal>
+          <li key={k} className="nv-process-step"><Reveal delay={i * 0.06}><div className="nv-process-marker"><span>{String(i + 1).padStart(2, "0")}</span></div><h3>{t(`${k}.title`)}</h3><p>{t(`${k}.body`)}</p></Reveal></li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }
@@ -129,9 +129,9 @@ export async function Faq() {
   return (
     <section id="faq" className="container-x section">
       <SectionHeading eyebrow={t("eyebrow")} title={t("title")} center />
-      <div className="mx-auto mt-14 max-w-3xl divide-y divide-[var(--border-hairline)] rounded-[var(--radius-lg)] border border-[var(--border-hairline)]">
+      <div className="nv-faq mx-auto mt-14 max-w-4xl">
         {(["a", "b", "c", "d"] as const).map((k) => (
-          <details key={k} className="group p-6"><summary className="cursor-pointer list-none text-[17px] font-semibold">{t(`${k}.q`)}</summary><p className="mt-3 leading-relaxed text-[var(--color-text-muted)]">{t(`${k}.a`)}</p></details>
+          <details key={k} className="nv-faq-item"><summary>{t(`${k}.q`)}<span className="nv-faq-icon"><Plus className="size-5" aria-hidden /></span></summary><p>{t(`${k}.a`)}</p></details>
         ))}
       </div>
     </section>
