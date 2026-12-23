@@ -282,3 +282,6 @@ body { background: #05070e; }
 .nv-nav-actions > a { flex-shrink: 0; }
 .nv-nav-cta:hover { color:white; }
 .nv-hero-content a { text-decoration:none; }
+
+/* Keep the Latin brand signature on the artwork side in Arabic. */
+[dir=rtl] .nv-hero-caption { left: clamp(20px,4vw,74px); right: auto; }
