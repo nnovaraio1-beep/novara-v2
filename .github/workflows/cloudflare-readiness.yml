@@ -1,0 +1,55 @@
+name: Cloudflare preview validation (no deployment)
+on:
+  push:
+    branches: [cloudflare/novara-preview]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  worker-dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SITE_URL: https://example.invalid
+      PAYMENT_PROVIDER: ""
+      HYPERPAY_MODE: test
+      HYPERPAY_LIVE_ENABLED: "false"
+      ENABLE_BANK_TRANSFER: "false"
+      AUTH_SECRET: ci-placeholder-not-a-real-secret-123456789
+      ORDER_ACCESS_SECRET: ci-placeholder-not-a-real-secret-123456789
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/novara
+      DIRECT_URL: postgresql://ci:ci@localhost:5432/novara
+      MAIL_FROM: hello@example.invalid
+      CONTACT_TO_EMAIL: hello@example.invalid
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24.24.0'
+          cache: npm
+      - name: Verify pinned npm version
+        run: test "$(npm --version)" = 11.21.3
+      - run: npm ci
+      - run: npm audit --omit=dev
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npx tsx --test tests/hyperpay-live.test.ts
+      - run: npm run build:worker
+      - name: Bundle validation (no credentials or deployment)
+        run: npx --no-install wrangler deploy --dry-run --outdir /tmp/novara-worker
+      - name: Smoke-test public and login pages in local Worker
+        run: |
+          env -u DATABASE_URL -u DIRECT_URL npx --no-install wrangler dev --local --ip 127.0.0.1 --port 8787 > /tmp/worker-runtime.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; tail -n 100 /tmp/worker-runtime.log' EXIT
+          for i in $(seq 1 45); do
+            if curl -s --max-time 2 -o /dev/null http://127.0.0.1:8787/en; then break; fi
+            if ! kill -0 "$pid" 2>/dev/null; then exit 1; fi
+            sleep 2
+          done
+          for page in /en /ar /en/services /ar/services /en/login /admin/login; do
+            status=$(curl --max-time 20 -sS -o /tmp/worker-page.html -w '%{http_code}' "http://127.0.0.1:8787$page")
+            echo "$page HTTP $status"
+            test "$status" = 200
+            grep -qi 'novara' /tmp/worker-page.html
+          done
