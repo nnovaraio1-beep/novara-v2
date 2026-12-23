@@ -20,7 +20,8 @@
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
-      "id": "03707da4baaf4bb3a24573e5cbc3f62f"
+      "id": "03707da4baaf4bb3a24573e5cbc3f62f",
+      "localConnectionString": "postgresql://local:local@127.0.0.1:5432/novara"
     }
   ]
 }
