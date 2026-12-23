@@ -33,8 +33,9 @@ jobs:
       - run: npm ci
       - name: Resolve compatible Cloudflare candidate (temporary checkout)
         run: |
+          npm pkg set 'overrides.terser=5.51.3'
           npm install --package-lock-only --ignore-scripts --save-exact next@15.5.31 @opennextjs/cloudflare@1.21.2
-          npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@15.5.31 wrangler@latest
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@15.5.31 wrangler@4.177.0
           npm ci
           npm ls next @opennextjs/cloudflare wrangler
       - name: Export candidate for review
