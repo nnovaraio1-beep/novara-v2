@@ -16,6 +16,7 @@ export async function AdminPage({ permission, children }: { permission?: Permiss
   if (!databaseConfigured()) redirect("/admin/login");
   const admin = await getCurrentAdmin();
   if (!admin) redirect("/admin/login");
+  if (admin.mustChangePassword) redirect("/admin/change-password");
 
   const permitted = !permission || admin.role === "super_admin" || admin.permissions.includes(permission);
 

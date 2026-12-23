@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import { AdminPage, PageHeader } from "@/components/admin/page-guard";
-import { db } from "@/server/db";
+import { databaseConfigured, db } from "@/server/db";
 import { serviceImagePath } from "@/server/service-catalog";
 import { ServiceForm } from "../form";
 
 export const dynamic = "force-dynamic";
 export default async function EditServicePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!db) notFound();
+  if (!databaseConfigured()) notFound();
   const [s, categories] = await Promise.all([
     db.service.findUnique({ where: { id } }),
     db.category.findMany({ orderBy: { order: "asc" }, select: { key: true, titleEn: true } }),

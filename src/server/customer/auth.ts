@@ -1,4 +1,4 @@
-import { requireDb, db } from "@/server/db";
+import { databaseConfigured, requireDb, db } from "@/server/db";
 import { hashPassword, verifyPassword, passwordIssues } from "@/server/admin/password";
 import { createCustomerSession, setCustomerCookie, getCustomerSession, clearCustomerCookie, revokeCustomerSession } from "./session";
 
@@ -59,7 +59,7 @@ export async function logoutCustomer(): Promise<void> {
 
 /** جلب العميل الحالي (أو null). */
 export async function getCurrentCustomer() {
-  if (!db) return null;
+  if (!databaseConfigured()) return null;
   const ctx = await getCustomerSession();
   if (!ctx) return null;
   const customer = await db.customer.findUnique({

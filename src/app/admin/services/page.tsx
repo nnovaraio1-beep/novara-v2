@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AdminPage, PageHeader } from "@/components/admin/page-guard";
-import { db } from "@/server/db";
+import { databaseConfigured, db } from "@/server/db";
 import { ServicesTable } from "./table";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ export default async function ServicesAdminPage({ searchParams }: { searchParams
   if (sp.q) where.OR = [{ titleEn: { contains: sp.q, mode: "insensitive" } }, { titleAr: { contains: sp.q } }, { slug: { contains: sp.q } }];
   if (sp.status) where.status = sp.status;
 
-  const [rows, total] = db ? await Promise.all([
+  const [rows, total] = databaseConfigured() ? await Promise.all([
     db.service.findMany({ where, orderBy: [{ order: "asc" }, { createdAt: "desc" }], skip: (page - 1) * perPage, take: perPage }),
     db.service.count({ where }),
   ]) : [[], 0];

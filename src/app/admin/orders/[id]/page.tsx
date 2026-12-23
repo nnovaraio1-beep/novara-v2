@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { AdminPage, PageHeader } from "@/components/admin/page-guard";
-import { db } from "@/server/db";
+import { databaseConfigured, db } from "@/server/db";
 import { formatPrice } from "@/lib/pricing";
 import { A } from "@/components/admin/ui";
 import { OrderStatusForm } from "./status-form";
@@ -8,7 +8,7 @@ import { OrderStatusForm } from "./status-form";
 export const dynamic = "force-dynamic";
 export default async function OrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!db) notFound();
+  if (!databaseConfigured()) notFound();
   const order = await db.order.findUnique({ where: { id }, include: { items: true, payments: true, customer: true, invoice: true } });
   if (!order) notFound();
   const jod = (fils: number) => formatPrice(Math.round(fils / 1000), "en");

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AdminPage, PageHeader } from "@/components/admin/page-guard";
-import { db } from "@/server/db";
+import { databaseConfigured, db } from "@/server/db";
 import { PackagesTable } from "./table";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +11,7 @@ export default async function PackagesAdminPage({ searchParams }: { searchParams
   if (sp.q) where.OR = [{ titleEn: { contains: sp.q, mode: "insensitive" } }, { slug: { contains: sp.q } }];
   if (sp.status) where.status = sp.status;
   if (sp.category) where.categoryKey = sp.category;
-  const [rows, total, cats] = db ? await Promise.all([
+  const [rows, total, cats] = databaseConfigured() ? await Promise.all([
     db.package.findMany({ where, orderBy: [{ order: "asc" }, { createdAt: "desc" }], skip: (page - 1) * perPage, take: perPage }),
     db.package.count({ where }),
     db.category.findMany({ orderBy: { order: "asc" }, select: { key: true, titleEn: true } }),

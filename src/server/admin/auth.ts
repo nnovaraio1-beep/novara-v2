@@ -1,4 +1,4 @@
-import { db } from "@/server/db";
+import { databaseConfigured, db } from "@/server/db";
 import type { AdminUser } from "@prisma/client";
 import { verifyPassword } from "./password";
 import { createSession, getSessionContext, setSessionCookie } from "./session";
@@ -17,7 +17,7 @@ export type LoginResult =
  * and wrong password so we don't reveal which accounts exist.
  */
 export async function login(email: string, password: string, ip?: string, ua?: string): Promise<LoginResult> {
-  if (!db) return { ok: false, reason: "not_configured" };
+  if (!databaseConfigured()) return { ok: false, reason: "not_configured" };
   const user = await db.adminUser.findUnique({ where: { email: email.toLowerCase().trim() } });
   if (!user) { await burnTime(); return { ok: false, reason: "invalid" }; }
   if (user.lockedUntil && user.lockedUntil > new Date()) return { ok: false, reason: "locked" };
@@ -43,7 +43,7 @@ export async function login(email: string, password: string, ip?: string, ua?: s
 
 // Equalize timing between "no such user" and "wrong password" paths.
 async function burnTime() {
-  await verifyPassword("$argon2id$v=19$m=19456,t=2,p=1$YWFhYWFhYWFhYWFhYWFhYQ$0000000000000000000000000000000000000000000", "x").catch(() => {});
+  await db.$queryRaw`SELECT crypt('dummy', gen_salt('bf', 12))`;
 }
 
 export interface CurrentAdmin {
@@ -54,7 +54,7 @@ export interface CurrentAdmin {
 /** Resolve the authenticated admin + effective permissions, or null. */
 export async function getCurrentAdmin(): Promise<CurrentAdmin | null> {
   const ctx = await getSessionContext();
-  if (!ctx || !db) return null;
+  if (!ctx || !databaseConfigured()) return null;
   const user = await db.adminUser.findUnique({ where: { id: ctx.userId } });
   if (!user || !user.isActive) return null;
   const grants = await db.permissionGrant.findMany({ where: { userId: user.id } });

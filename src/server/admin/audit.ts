@@ -1,4 +1,4 @@
-import { db } from "@/server/db";
+import { databaseConfigured, db } from "@/server/db";
 
 const SECRET_KEYS = /(password|secret|token|key|cvv|card|authorization|cookie)/i;
 
@@ -19,7 +19,7 @@ export interface AuditInput {
 
 /** Append-only audit entry. Never throws into the caller — logging must not break a mutation. */
 export async function audit(input: AuditInput): Promise<void> {
-  if (!db) return;
+  if (!databaseConfigured()) return;
   try {
     await db.auditLog.create({
       data: {

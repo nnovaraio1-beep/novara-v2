@@ -26,5 +26,5 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
       : "Invalid email or password.";
     return { error: msg };
   }
-  redirect(result.mustChangePassword ? "/admin/dashboard?changePassword=1" : "/admin/dashboard");
+  redirect(result.mustChangePassword ? "/admin/change-password" : "/admin/dashboard");
 }

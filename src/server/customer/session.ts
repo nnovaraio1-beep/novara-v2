@@ -1,6 +1,6 @@
 import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
-import { db, requireDb } from "@/server/db";
+import { databaseConfigured, db, requireDb } from "@/server/db";
 
 /**
  * جلسات العملاء (منفصلة تماماً عن جلسات الأدمن للأمان).
@@ -39,7 +39,7 @@ export async function clearCustomerCookie() {
 }
 
 export async function getCustomerSession(): Promise<CustomerSessionContext | null> {
-  if (!db) return null;
+  if (!databaseConfigured()) return null;
   const jar = await cookies();
   const token = jar.get(CUSTOMER_COOKIE)?.value;
   if (!token) return null;

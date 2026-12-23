@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { parse, v, ValidationError } from "@/lib/validate";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { hasTrustedOrigin, readJson, RequestTooLargeError } from "@/lib/security/request";
-import { db } from "@/server/db";
+import { databaseConfigured, db } from "@/server/db";
 import { mailConfigured, sendContactMail } from "@/server/mail";
 
 export const runtime = "nodejs";
@@ -26,9 +26,9 @@ export async function POST(req: Request) {
   if (body.website || Date.now() - body.startedAt < 2500 || Date.now() - body.startedAt > 24 * 60 * 60_000) {
     return NextResponse.json({ ok: true });
   }
-  if (!db && !mailConfigured()) return NextResponse.json({ error: "temporarily_unavailable" }, { status: 503 });
+  if (!databaseConfigured() && !mailConfigured()) return NextResponse.json({ error: "temporarily_unavailable" }, { status: 503 });
   let stored = false;
-  try { if (db) { await db.formSubmission.create({ data: { type: "contact", data: { name: body.name, email: body.email, company: body.company, phone: body.phone, message: body.message, locale: body.locale } } }); stored = true; } }
+  try { if (databaseConfigured()) { await db.formSubmission.create({ data: { type: "contact", data: { name: body.name, email: body.email, company: body.company, phone: body.phone, message: body.message, locale: body.locale } } }); stored = true; } }
   catch { console.error("[contact] database delivery failed"); }
   try { if (mailConfigured()) await sendContactMail(body); else if (!stored) throw new Error("mail unavailable"); }
   catch { if (!stored) { console.error("[contact] delivery failed"); return NextResponse.json({ error: "temporarily_unavailable" }, { status: 503 }); } console.error("[contact] email delivery failed; submission retained"); }

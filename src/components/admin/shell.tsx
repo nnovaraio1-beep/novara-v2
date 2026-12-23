@@ -52,6 +52,7 @@ export function AdminShell({ children, adminName, adminRole, permissions, onLogo
           <button aria-label="Menu" onClick={() => setOpen(true)} className="admin-menu-btn" style={{ background: "none", border: "none", color: A.muted, cursor: "pointer", display: "none" }}><Menu size={20} /></button>
           <Link href="/ar" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", gap: 8, alignItems: "center", flex: 1, color: A.muted, fontSize: 13, textDecoration: "none" }}><ExternalLink size={16} aria-hidden />View website</Link>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <Link href="/admin/change-password" style={{color:A.muted,fontSize:13}}>Password</Link>
             <span style={{ fontSize: 13, color: A.muted }}>{adminName} · {adminRole}</span>
             <button onClick={onLogout} aria-label="Sign out" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "transparent", border: `1px solid ${A.border}`, color: A.muted, borderRadius: 8, padding: "7px 12px", cursor: "pointer", fontSize: 13 }}><LogOut size={14} />Sign out</button>
           </div>

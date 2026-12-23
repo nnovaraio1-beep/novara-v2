@@ -14,7 +14,8 @@ import { PACKAGES } from "../src/data/packages";
 import { CATEGORIES } from "../src/data/categories";
 import { ADDONS } from "../src/data/addons";
 
-const db = new PrismaClient();
+import { PrismaPg } from "@prisma/adapter-pg";
+const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
 const fils = (jod: number | null) => (jod === null ? null : Math.round(jod * 1000));
 
 async function main() {

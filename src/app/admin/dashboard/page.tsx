@@ -13,8 +13,9 @@ export default async function AdminDashboard() {
   if (!databaseConfigured()) redirect("/admin/login");
   const admin = await getCurrentAdmin();
   if (!admin) redirect("/admin/login");
+  if (admin.mustChangePassword) redirect("/admin/change-password");
 
-  const [orders, pendingQuotes, customers, unreadForms, revenueAgg, recentOrders, recentForms] = db ? await Promise.all([
+  const [orders, pendingQuotes, customers, unreadForms, revenueAgg, recentOrders, recentForms] = databaseConfigured() ? await Promise.all([
     db.order.count(),
     db.quotation.count({ where: { status: "open" } }),
     db.customer.count(),

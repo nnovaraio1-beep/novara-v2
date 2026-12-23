@@ -1,4 +1,4 @@
-import { db } from "@/server/db";
+import { databaseConfigured, db } from "@/server/db";
 import { SERVICES, SERVICE_GROUPS, groupTitles, type Service, type ServiceGroup } from "@/data/services";
 import { cache } from "react";
 
@@ -18,7 +18,7 @@ export function serviceImagePath(value: string | null | undefined): string | und
 // Once seeded, the DB is authoritative, including drafts and archived records.
 // No static fallback for a failed database query or deleted service.
 export const getPublicServices = cache(async (): Promise<Service[]> => {
-  if (!db) return SERVICES;
+  if (!databaseConfigured()) return SERVICES;
   const rows = await db.service.findMany({ orderBy: [{ order: "asc" }, { slug: "asc" }] });
   return rows.filter(r => r.status === "published" && !r.deletedAt).map(r => {
     const base = defaults.get(r.slug);

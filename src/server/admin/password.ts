@@ -1,25 +1,26 @@
-import { hash, verify } from "@node-rs/argon2";
+import { requireDb } from "@/server/db";
 
-/**
- * Argon2id password hashing (§2). Parameters follow OWASP guidance
- * (memory-hard, moderate time cost). Never store or log a plaintext password.
- */
-const OPTS = { memoryCost: 19456, timeCost: 2, outputLen: 32, parallelism: 1 } as const;
+function validLength(plain: string) {
+  return new TextEncoder().encode(plain).length <= 72 && !plain.includes("\0");
+}
 
-export function hashPassword(plain: string): Promise<string> {
-  if (plain.length < 12) return Promise.reject(new Error("Password must be at least 12 characters."));
-  return hash(plain, OPTS);
+/** PostgreSQL pgcrypto bcrypt cost 12; no native Worker addon or plaintext storage. */
+export async function hashPassword(plain: string): Promise<string> {
+  if (plain.length < 12 || !validLength(plain)) throw new Error("Invalid password length.");
+  const [row] = await requireDb().$queryRaw<{hash: string}[]>`SELECT crypt(${plain}, gen_salt('bf',12)) AS hash`;
+  return row.hash;
 }
 
 export async function verifyPassword(storedHash: string, plain: string): Promise<boolean> {
-  try { return await verify(storedHash, plain, OPTS); }
-  catch { return false; }
+  if (!validLength(plain)) return false;
+  if (!/^\$2[aby]\$12\$[A-Za-z0-9./]{53}$/.test(storedHash)) return false;
+  const [row] = await requireDb().$queryRaw<{valid: boolean}[]>`SELECT crypt(${plain}, ${storedHash}) = ${storedHash} AS valid`;
+  return row?.valid === true;
 }
 
-/** Basic strength gate — length-first, matching the register hint. */
 export function passwordIssues(plain: string): string[] {
   const issues: string[] = [];
-  if (plain.length < 12) issues.push("At least 12 characters.");
+  if (plain.length < 12 || !validLength(plain)) issues.push("Use 12–72 bytes.");
   if (!/[a-z]/.test(plain) || !/[A-Z]/.test(plain)) issues.push("Mix upper and lower case.");
   if (!/[0-9]/.test(plain)) issues.push("Include a number.");
   return issues;

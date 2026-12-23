@@ -1,6 +1,6 @@
 import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
-import { db, requireDb } from "@/server/db";
+import { databaseConfigured, db, requireDb } from "@/server/db";
 
 /**
  * Sessions (§2). The cookie holds a random token; the DB stores only its SHA-256
@@ -42,7 +42,7 @@ export async function clearSessionCookie() {
 
 /** Resolve the current admin session from the cookie, or null. Checks expiry + revocation. */
 export async function getSessionContext(): Promise<SessionContext | null> {
-  if (!db) return null;
+  if (!databaseConfigured()) return null;
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
   if (!token) return null;

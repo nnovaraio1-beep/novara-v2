@@ -1,5 +1,5 @@
 import { AdminPage, PageHeader } from "@/components/admin/page-guard";
-import { db } from "@/server/db";
+import { databaseConfigured, db } from "@/server/db";
 import { AuditFilters } from "./filters";
 import { AuditTable } from "./audit-table";
 export const dynamic = "force-dynamic";
@@ -8,7 +8,7 @@ export default async function AuditLogsPage({ searchParams }: { searchParams: Pr
   const where: Record<string, unknown> = {};
   if (sp.action) where.action = sp.action;
   if (sp.q) where.OR = [{ actorEmail: { contains: sp.q, mode: "insensitive" } }, { entityType: { contains: sp.q } }, { entityId: { contains: sp.q } }];
-  const [rows, total] = db ? await Promise.all([db.auditLog.findMany({ where, orderBy: { createdAt: "desc" }, skip: (page - 1) * perPage, take: perPage }), db.auditLog.count({ where })]) : [[], 0];
+  const [rows, total] = databaseConfigured() ? await Promise.all([db.auditLog.findMany({ where, orderBy: { createdAt: "desc" }, skip: (page - 1) * perPage, take: perPage }), db.auditLog.count({ where })]) : [[], 0];
   const logs = rows.map((l) => ({ id: l.id, action: l.action, actorEmail: l.actorEmail, entityType: l.entityType, entityId: l.entityId, ip: l.ipAddress, createdAt: l.createdAt.toISOString() }));
   return (
     <AdminPage permission="audit.read">

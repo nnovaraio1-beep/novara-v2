@@ -16,5 +16,11 @@
     "HYPERPAY_MODE": "test",
     "HYPERPAY_LIVE_ENABLED": "false",
     "ENABLE_BANK_TRANSFER": "false"
-  }
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "03707da4baaf4bb3a24573e5cbc3f62f"
+    }
+  ]
 }

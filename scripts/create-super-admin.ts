@@ -3,14 +3,14 @@
  * Run: npm run admin:setup   (after DATABASE_URL is set and migrations applied)
  *
  * Reads ADMIN_INITIAL_EMAIL / _PASSWORD / _NAME from the environment. Creates the
- * super admin ONLY if no admin user exists yet. Password is hashed with argon2id.
+ * super admin ONLY if no admin user exists yet. Password is hashed with bcrypt.
  * The account is flagged mustChangePassword so the operator rotates it on first login.
  * No credentials are ever hardcoded or committed.
  */
 import { PrismaClient } from "@prisma/client";
-import { hash } from "@node-rs/argon2";
+import { PrismaPg } from "@prisma/adapter-pg";
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
 
 async function main() {
   const email = process.env.ADMIN_INITIAL_EMAIL?.toLowerCase().trim();
@@ -21,7 +21,7 @@ async function main() {
     console.error("✗ Set ADMIN_INITIAL_EMAIL and ADMIN_INITIAL_PASSWORD in the environment first.");
     process.exit(1);
   }
-  if (password.length < 12) {
+  if (password.length < 12 || new TextEncoder().encode(password).length > 72 || password.includes("\0")) {
     console.error("✗ ADMIN_INITIAL_PASSWORD must be at least 12 characters.");
     process.exit(1);
   }
@@ -32,7 +32,7 @@ async function main() {
     return;
   }
 
-  const passwordHash = await hash(password, { memoryCost: 19456, timeCost: 2, outputLen: 32, parallelism: 1 });
+  const [{ hash: passwordHash }] = await prisma.$queryRaw<{hash: string}[]>`SELECT crypt(${password}, gen_salt('bf', 12)) AS hash`;
   const user = await prisma.adminUser.create({
     data: { email, name, passwordHash, role: "super_admin", isActive: true, mustChangePassword: true },
   });

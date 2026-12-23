@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { db } from "@/server/db";
+import { databaseConfigured, db } from "@/server/db";
 import { PACKAGES, type Package } from "@/data/packages";
 
 const defaults = new Map(PACKAGES.map(p => [p.slug, p]));
@@ -8,7 +8,7 @@ const strings = (value: unknown, fallback: string[]) => Array.isArray(value) ? v
 // The database becomes authoritative after initial setup. Never resurrect a
 // deleted/draft package or charge a stale fallback price on database failure.
 export const getPublicPackages = cache(async (): Promise<Package[]> => {
-  if (!db) return PACKAGES;
+  if (!databaseConfigured()) return PACKAGES;
   const rows = await db.package.findMany({ where: { status: "published", deletedAt: null }, orderBy: [{ order: "asc" }, { slug: "asc" }] });
   return rows.map(r => {
     const base = defaults.get(r.slug);
