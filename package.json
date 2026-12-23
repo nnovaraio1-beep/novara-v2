@@ -14,14 +14,16 @@
     "db:migrate:dev": "prisma migrate dev",
     "db:push": "prisma db push",
     "admin:setup": "tsx scripts/create-super-admin.ts",
-    "seed": "tsx scripts/seed-content.ts"
+    "seed": "tsx scripts/seed-content.ts",
+    "build:worker": "opennextjs-cloudflare build"
   },
   "dependencies": {
     "@node-rs/argon2": "2.0.2",
+    "@opennextjs/cloudflare": "1.21.2",
     "@prisma/client": "6.1.0",
     "framer-motion": "11.15.0",
     "lucide-react": "0.468.0",
-    "next": "15.5.29",
+    "next": "15.5.31",
     "next-intl": "^4.14.1",
     "nodemailer": "10.4.1",
     "react": "19.0.2",
@@ -33,17 +35,19 @@
     "@types/react": "19.0.2",
     "@types/react-dom": "19.0.2",
     "eslint": "^9.39.5",
-    "eslint-config-next": "15.5.29",
+    "eslint-config-next": "15.5.31",
     "prisma": "6.1.0",
     "tailwindcss": "4.1.14",
     "tsx": "^4.23.13",
-    "typescript": "5.7.2"
+    "typescript": "5.7.2",
+    "wrangler": "4.177.0"
   },
   "overrides": {
     "postcss": "8.5.24",
     "semver": "7.8.6",
     "sharp": "0.35.6",
-    "source-map-js": "1.2.2"
+    "source-map-js": "1.2.2",
+    "terser": "5.51.3"
   },
   "packageManager": "npm@11.21.3"
 }
