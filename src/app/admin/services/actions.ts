@@ -8,10 +8,13 @@ import {
   slugify,
   type ActionResult,
 } from "@/server/admin/action";
-import { parse, v } from "@/lib/validate";
+import { saveServiceImage } from "@/server/service-image";
+import { serviceImagePath } from "@/server/service-catalog";
+import { ValidationError, parse, v } from "@/lib/validate";
 
 const serviceSchema = v.object({
   slug: v.string({ min: 1, max: 80 }),
+  imageUrl: v.optional(v.string({ max: 1500 })),
 
   titleEn: v.string({ min: 1, max: 160 }),
   titleAr: v.string({ min: 1, max: 160 }),
@@ -52,7 +55,7 @@ const serviceSchema = v.object({
   ),
 });
 
-function fromForm(fd: FormData) {
+async function fromForm(fd: FormData) {
   const raw = Object.fromEntries(fd.entries());
 
   const parsed = parse(serviceSchema, {
@@ -65,8 +68,12 @@ function fromForm(fd: FormData) {
       : undefined,
   });
 
+  const uploaded = await saveServiceImage(fd.get("imageFile"));
+  const image = uploaded ?? serviceImagePath(parsed.imageUrl);
+  if (parsed.imageUrl && !image) throw new ValidationError([{path: "imageUrl", message: "Use an HTTPS image URL or local /images/ path"}]);
   return {
     slug: slugify(parsed.slug),
+    imageId: image ? "url:" + image : null,
 
     titleEn: parsed.titleEn,
     titleAr: parsed.titleAr,
@@ -111,10 +118,11 @@ export async function createService(
       const db = requireDb();
 
       const created = await db.service.create({
-        data: fromForm(fd),
+        data: await fromForm(fd),
       });
 
       revalidatePath("/admin/services");
+      revalidatePath("/[locale]", "layout");
       revalidatePath("/en/services");
       revalidatePath("/ar/services");
 
@@ -161,10 +169,11 @@ export async function updateService(
 
       await db.service.update({
         where: { id },
-        data: fromForm(fd),
+        data: await fromForm(fd),
       });
 
       revalidatePath("/admin/services");
+      revalidatePath("/[locale]", "layout");
 
       if (before?.slug) {
         revalidatePath(`/en/services/${before.slug}`);
@@ -197,6 +206,7 @@ export async function softDeleteService(
       });
 
       revalidatePath("/admin/services");
+      revalidatePath("/[locale]", "layout");
     }
   );
 }
@@ -224,6 +234,7 @@ export async function restoreService(
       });
 
       revalidatePath("/admin/services");
+      revalidatePath("/[locale]", "layout");
     }
   );
 }
@@ -291,6 +302,7 @@ export async function duplicateService(
       });
 
       revalidatePath("/admin/services");
+      revalidatePath("/[locale]", "layout");
     }
   );
 }

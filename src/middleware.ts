@@ -23,7 +23,7 @@ export default function middleware(req: NextRequest) {
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${production ? "" : " 'unsafe-eval'"}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://images.unsplash.com",
+    "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
     `connect-src 'self'${paymentOrigins.length ? ` ${paymentOrigins.join(" ")}` : ""}`,
     `frame-src 'self'${paymentOrigins.length ? ` ${paymentOrigins.join(" ")}` : ""}`,

@@ -1,0 +1,54 @@
+name: Cloudflare compatibility (no deployment)
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  worker-dry-run:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feat/novara-services-admin-refresh'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SITE_URL: https://example.invalid
+      PAYMENT_PROVIDER: ""
+      HYPERPAY_MODE: test
+      HYPERPAY_LIVE_ENABLED: "false"
+      ENABLE_BANK_TRANSFER: "false"
+      AUTH_SECRET: ci-placeholder-not-a-real-secret-123456789
+      ORDER_ACCESS_SECRET: ci-placeholder-not-a-real-secret-123456789
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/novara
+      DIRECT_URL: postgresql://ci:ci@localhost:5432/novara
+      MAIL_FROM: hello@example.invalid
+      CONTACT_TO_EMAIL: hello@example.invalid
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24.24.0'
+          cache: npm
+      - name: Verify pinned npm version
+        run: test "$(npm --version)" = 11.21.3
+      - run: npm ci
+      - name: Resolve compatible Cloudflare candidate (temporary checkout)
+        run: |
+          npm pkg set 'overrides.terser=5.51.3'
+          npm install --package-lock-only --ignore-scripts --save-exact next@15.5.31 @opennextjs/cloudflare@1.21.2
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@15.5.31 wrangler@4.177.0
+          npm ci
+          npm ls next @opennextjs/cloudflare wrangler
+      - name: Export candidate for review
+        run: |
+          node -e 'for(const name of ["package.json","package-lock.json"]){const data=require("node:zlib").gzipSync(require("node:fs").readFileSync(name)).toString("base64");for(let i=0;i<data.length;i+=4000)console.log("NOVARA_CF_PATCH "+name+" "+i+" "+data.slice(i,i+4000))}'
+      - name: Audit production candidate
+        run: npm audit --omit=dev
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npx tsx --test tests/hyperpay-live.test.ts
+      - name: Configure adapter
+        run: printf 'import { defineCloudflareConfig } from "@opennextjs/cloudflare";\nexport default defineCloudflareConfig();\n' > open-next.config.ts
+      - name: Build Cloudflare bundle
+        run: npx --no-install opennextjs-cloudflare build
+      - name: Bundle validation (no credentials or deployment)
+        run: npx --no-install wrangler deploy --dry-run --outdir /tmp/novara-worker

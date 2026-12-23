@@ -1,0 +1,16 @@
+# Preview deployment only. Free web services sleep; do not use for production payment processing.
+services:
+  - type: web
+    name: novara-v2-preview
+    runtime: node
+    plan: free
+    branch: feat/novara-services-admin-refresh
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start -- --hostname 0.0.0.0 --port $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false

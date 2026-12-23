@@ -32,6 +32,35 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npx tsx --test tests/hyperpay-live.test.ts
       - run: npm run typecheck
       - run: npm run build
       - run: npm audit --omit=dev
+
+  # Read-only proposal. Never commits updates and does not weaken the verify job.
+  dependency-patch:
+    if: github.event_name == 'pull_request' && github.head_ref == 'feat/novara-services-admin-refresh'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Resolve patched dependency candidate
+        run: |
+          npm pkg set 'overrides.semver=7.8.6' 'overrides.sharp=0.35.6' 'overrides.source-map-js=1.2.2'
+          npm pkg delete 'devDependencies.@types/nodemailer'
+          npm install --package-lock-only --ignore-scripts --save-exact next@15.5.29 nodemailer@10.4.1
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@15.5.29
+      - name: Check candidate audit
+        run: npm audit --omit=dev
+      - name: Export candidate for review
+        run: |
+          node -e 'for(const name of ["package.json","package-lock.json"]){const data=require("node:zlib").gzipSync(require("node:fs").readFileSync(name)).toString("base64");for(let i=0;i<data.length;i+=4000)console.log("NOVARA_PATCH "+name+" "+i+" "+data.slice(i,i+4000))}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dependency-candidate
+          path: |
+            package.json
+            package-lock.json

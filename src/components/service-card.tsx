@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, Clock } from "lucide-react";
-import { ServicePrice } from "@/components/service-price";
+import { formatPrice } from "@/lib/pricing";
 import type { Service } from "@/data/services";
 
 export function ServiceCard({ service, index = 0 }: { service: Service; index?: number }) {
@@ -14,10 +14,10 @@ export function ServiceCard({ service, index = 0 }: { service: Service; index?: 
   const timeline = locale === "ar" ? service.timelineAr : service.timelineEn;
 
   return (
-    <article className="card group flex h-full flex-col overflow-hidden transition-colors hover:border-[--color-border-strong]">
+    <article className="card group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[--color-border-strong]">
       <Link href={`/services/${service.slug}`} className="relative block">
         <div className="ratio-16-10 relative overflow-hidden">
-          <Image src={service.image} alt={title} fill loading={index < 3 ? "eager" : "lazy"}
+          <Image unoptimized={service.image.startsWith("https:") || service.image.startsWith("/api/media/")} src={service.image} alt={title} fill loading={index < 3 ? "eager" : "lazy"}
             sizes="(max-width:768px) 100vw, (max-width:1280px) 50vw, 420px"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
           <div className="absolute inset-0 bg-gradient-to-t from-[--color-bg-elev] via-transparent to-transparent" />
@@ -30,7 +30,7 @@ export function ServiceCard({ service, index = 0 }: { service: Service; index?: 
         <div className="mt-6 flex items-end justify-between gap-4 border-t border-[--border-hairline] pt-5">
           <div>
             <p className="t-label text-[--color-text-dim]">{t("from")}</p>
-            <ServicePrice price={service.price} billing={service.billingType} locale={locale} size={22} />
+            <p className="mt-1 text-[24px] font-extrabold text-[--color-brand-light]">{formatPrice(service.price, locale, service.billingType)}</p>
           </div>
           <p className="flex shrink-0 items-center gap-1.5 text-[13px] text-[--color-text-dim]"><Clock className="size-3.5" aria-hidden />{timeline}</p>
         </div>

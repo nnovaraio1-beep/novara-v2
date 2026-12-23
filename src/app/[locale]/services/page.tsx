@@ -7,8 +7,10 @@ import { ArrowRight, Check, Clock } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { ServiceCard } from "@/components/service-card";
 import { Reveal } from "@/components/reveal";
-import { SERVICES, SERVICE_GROUPS, groupTitles } from "@/data/services";
-import { ServicePrice, PromoBanner } from "@/components/service-price";
+import { getPublicServices } from "@/server/service-catalog";
+import { SERVICE_GROUPS, groupTitles } from "@/data/services";
+import { formatPrice } from "@/lib/pricing";
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -20,12 +22,13 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
   const t = await getTranslations("services");
   const ar = locale === "ar";
+  const SERVICES = await getPublicServices();
 
   return (
     <>
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
       <div className="container-x pb-28">
-        <PromoBanner locale={locale} />
+        <div className="mb-12 flex flex-wrap gap-3">{SERVICE_GROUPS.map(g => <a key={g} href={"#"+g} className="btn btn-secondary btn-md">{ar ? groupTitles[g].ar : groupTitles[g].en}</a>)}</div>
         {SERVICE_GROUPS.map((group, gi) => {
           const rows = SERVICES.filter((s) => s.group === group);
           if (rows.length === 0) return null;
@@ -39,7 +42,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
               {rows.length === 1 ? (
                 <div className="mt-10">
                   <article className="card grid overflow-hidden lg:grid-cols-2">
-                    <div className="ratio-4-3 relative lg:aspect-auto"><Image src={rows[0].image} alt={ar ? rows[0].titleAr : rows[0].titleEn} fill sizes="(max-width:1024px) 100vw, 680px" loading="lazy" className="object-cover" /></div>
+                    <div className="ratio-4-3 relative lg:aspect-auto"><Image unoptimized={rows[0].image.startsWith("https:") || rows[0].image.startsWith("/api/media/")} src={rows[0].image} alt={ar ? rows[0].titleAr : rows[0].titleEn} fill sizes="(max-width:1024px) 100vw, 680px" loading="lazy" className="object-cover" /></div>
                     <div className="flex flex-col justify-center p-8 lg:p-12">
                       <h3 className="t-card font-[family-name:--font-display]">{ar ? rows[0].titleAr : rows[0].titleEn}</h3>
                       <p className="mt-4 leading-relaxed text-[--color-text-muted]">{ar ? rows[0].valueAr : rows[0].valueEn}</p>
@@ -47,7 +50,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                         {(ar ? rows[0].featuresAr : rows[0].featuresEn).slice(0, 4).map((f) => (<li key={f} className="flex items-start gap-2.5 text-[14px] text-[--color-text-muted]"><Check className="mt-1 size-3.5 shrink-0 text-[--color-brand-light]" aria-hidden />{f}</li>))}
                       </ul>
                       <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[--border-hairline] pt-6">
-                        <div><p className="t-label text-[--color-text-dim]">{t("from")}</p><ServicePrice price={rows[0].price} billing={rows[0].billingType} locale={locale} size={22} /></div>
+                        <div><p className="t-label text-[--color-text-dim]">{t("from")}</p><p className="text-[24px] font-extrabold text-[--color-brand-light]">{formatPrice(rows[0].price, locale, rows[0].billingType)}</p></div>
                         <p className="flex items-center gap-1.5 text-[13px] text-[--color-text-dim]"><Clock className="size-3.5" aria-hidden />{ar ? rows[0].timelineAr : rows[0].timelineEn}</p>
                         <Link href={`/services/${rows[0].slug}`} className="btn btn-ghost group ms-auto p-0">{t("viewDetails")}<ArrowRight className="flip-rtl size-4 transition-transform group-hover:translate-x-1" aria-hidden /></Link>
                       </div>

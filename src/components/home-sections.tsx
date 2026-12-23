@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { ArrowRight, Check, Share2, Palette, Film, Globe, ShoppingCart, Cpu } from "lucide-react";
 import { Reveal, SectionHeading } from "./reveal";
 import { ServiceCard } from "./service-card";
-import { SERVICES } from "@/data/services";
+import { getPublicServices } from "@/server/service-catalog";
 import { socialTiers } from "@/data/packages";
 import { formatPrice } from "@/lib/pricing";
 
@@ -33,7 +33,7 @@ export async function Capabilities() {
 
 export async function FeaturedServices() {
   const t = await getTranslations("featuredServices");
-  const featured = SERVICES.filter((s) => s.feature).slice(0, 6);
+  const featured = (await getPublicServices()).filter((s) => s.feature).slice(0, 6);
   return (
     <section className="container-x section">
       <SectionHeading eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />

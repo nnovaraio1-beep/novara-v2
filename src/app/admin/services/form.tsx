@@ -6,7 +6,7 @@ import { getCsrf } from "@/components/admin/csrf-client";
 import { createService, updateService } from "./actions";
 
 export interface ServiceFormData {
-  id?: string; slug: string; titleEn: string; titleAr: string; descriptionEn: string; descriptionAr: string;
+  id?: string; imageUrl?: string; slug: string; titleEn: string; titleAr: string; descriptionEn: string; descriptionAr: string;
   valueEn: string; valueAr: string; categoryKey: string; priceFils: number | null; billingType: string;
   timelineEn: string; timelineAr: string; status: string; featured: boolean; purchasable: boolean; order: number;
 }
@@ -23,6 +23,8 @@ export function ServiceForm({ initial, categories }: { initial: ServiceFormData;
   function submit(formData: FormData) {
     start(async () => {
       const csrf = await getCsrf();
+      const price = formData.get("priceJod");
+      formData.set("priceFils", price === "" ? "" : String(Math.round(Number(price) * 1000)));
       formData.set("featured", featured ? "on" : "");
       formData.set("purchasable", purchasable ? "on" : "");
       const res = isEdit ? await updateService(initial.id!, csrf, formData) : await createService(csrf, formData);
@@ -47,11 +49,11 @@ export function ServiceForm({ initial, categories }: { initial: ServiceFormData;
       </div>
       <div style={{ display: "grid", gap: 16, gridTemplateColumns: "1fr 1fr 1fr" }}>
         <Field label="Slug" error={errors.slug} hint="URL path, lowercase"><Input name="slug" defaultValue={initial.slug} required /></Field>
-        <Field label="Category" error={errors.categoryKey}><Select name="categoryKey" defaultValue={initial.categoryKey}><option value="">— None —</option>{categories.map((c) => <option key={c.key} value={c.key}>{c.titleEn}</option>)}</Select></Field>
+        <Field label="Service group / القسم" error={errors.categoryKey}><Select name="categoryKey" defaultValue={initial.categoryKey}><option value="">— Default —</option>{[{key:"social",titleEn:"Social"},{key:"design",titleEn:"Design"},{key:"web",titleEn:"Web"},{key:"software",titleEn:"Software"},{key:"ai",titleEn:"AI"},{key:"cloud",titleEn:"Cloud"},...categories].map((c) => <option key={c.key} value={c.key}>{c.titleEn}</option>)}</Select></Field>
         <Field label="Sort order" error={errors.order}><Input name="order" type="number" defaultValue={initial.order} /></Field>
       </div>
       <div style={{ display: "grid", gap: 16, gridTemplateColumns: "1fr 1fr 1fr" }}>
-        <Field label="Price (fils)" error={errors.priceFils} hint="1 JOD = 1000 fils. Blank = quote."><Input name="priceFils" type="number" defaultValue={initial.priceFils ?? ""} /></Field>
+        <Field label="Price (JOD) / السعر بالدينار" error={errors.priceFils} hint="Blank = custom quotation"><Input name="priceJod" type="number" min="0" step="0.001" defaultValue={initial.priceFils === null ? "" : initial.priceFils / 1000} /></Field>
         <Field label="Billing" error={errors.billingType}><Select name="billingType" defaultValue={initial.billingType}><option value="once">One-time</option><option value="monthly">Monthly</option><option value="custom">Custom</option></Select></Field>
         <Field label="Status" error={errors.status}><Select name="status" defaultValue={initial.status}><option value="draft">Draft</option><option value="published">Published</option><option value="scheduled">Scheduled</option><option value="archived">Archived</option></Select></Field>
       </div>
@@ -59,6 +61,8 @@ export function ServiceForm({ initial, categories }: { initial: ServiceFormData;
         <Field label="Timeline (English)"><Input name="timelineEn" defaultValue={initial.timelineEn} /></Field>
         <Field label="Timeline (Arabic)"><Input name="timelineAr" defaultValue={initial.timelineAr} dir="rtl" /></Field>
       </div>
+      <Field label="Service image / صورة الخدمة" error={errors.imageUrl} hint="HTTPS image URL or /images/…"><Input name="imageUrl" defaultValue={initial.imageUrl ?? ""} placeholder="https://…" /></Field>
+      <Field label="Upload image / رفع صورة من الجهاز" error={errors.imageFile} hint="PNG, JPEG, WebP · maximum 2 MB"><input name="imageFile" type="file" accept="image/png,image/jpeg,image/webp" /></Field>
       <div style={{ display: "flex", gap: 28, padding: "8px 0" }}>
         <Toggle checked={featured} onChange={setFeatured} label="Featured" />
         <Toggle checked={purchasable} onChange={setPurchasable} label="Purchasable" />

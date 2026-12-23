@@ -2,7 +2,7 @@
 // imported only from route handlers / server components. Add it on first install.
 import { PACKAGES } from "@/data/packages";
 import { ADDONS } from "@/data/addons";
-import { SERVICES } from "@/data/services";
+import { getPublicServices } from "@/server/service-catalog";
 
 /**
  * THE server-side price source. The browser says WHAT (slug + add-on slugs);
@@ -13,7 +13,6 @@ import { SERVICES } from "@/data/services";
  * float drift, then the UI formats back to JOD.
  */
 const PKG = new Map(PACKAGES.map((p) => [p.slug, p]));
-const SVC = new Map(SERVICES.map((s) => [s.slug, s]));
 const ADD = new Map(ADDONS.map((a) => [a.slug, a]));
 
 export interface RawLine { slug: string; kind: "package" | "service"; quantity?: number; addons?: string[] }
@@ -45,7 +44,8 @@ function applyCoupon(subtotalFils: number, code?: string): number {
   return Math.min(off, subtotalFils);
 }
 
-export function resolveOrder(rawLines: RawLine[], coupon?: string): ResolvedOrder {
+export async function resolveOrder(rawLines: RawLine[], coupon?: string): Promise<ResolvedOrder> {
+  const SVC = new Map((await getPublicServices()).filter(s => s.purchasable !== false).map(s => [s.slug, s]));
   const lines: ResolvedLine[] = [];
 
   for (const raw of rawLines) {
@@ -56,7 +56,7 @@ export function resolveOrder(rawLines: RawLine[], coupon?: string): ResolvedOrde
     const quantity = item.billingType === "monthly" ? 1 : Math.min(Math.max(raw.quantity ?? 1, 1), 20);
     const addonSlugs = [...new Set(raw.addons ?? [])].filter((s) => ADD.has(s));
     const addonsFils = addonSlugs.reduce((s, k) => s + (ADD.get(k)!.price * 1000), 0);
-    const unitFils = item.price === null ? null : item.price * 1000;
+    const unitFils = item.price === null ? null : Math.round(item.price * 1000);
     const lineFils = unitFils === null ? 0 : unitFils * quantity + addonsFils;
 
     lines.push({
@@ -77,4 +77,4 @@ export function resolveOrder(rawLines: RawLine[], coupon?: string): ResolvedOrde
 }
 
 export const packageExists = (slug: string) => PKG.has(slug);
-export const serviceExists = (slug: string) => SVC.has(slug);
+export const serviceExists = async (slug: string) => (await getPublicServices()).some(s => s.slug === slug && s.purchasable !== false);

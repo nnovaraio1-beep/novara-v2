@@ -150,6 +150,14 @@ model AnimationSettings {
 
 // ─────────────────────────── MEDIA (§8) ───────────────────────────
 
+// Raster service uploads persist across deployments.
+model ServiceImage {
+  id        String   @id @default(cuid())
+  data      Bytes
+  mimeType  String
+  createdAt DateTime @default(now())
+}
+
 model MediaAsset {
   id          String   @id @default(cuid())
   filename    String
@@ -500,6 +508,10 @@ model Quotation {
 }
 
 model Payment {
+  checkoutIntegrity String?
+  providerReference String? @unique
+  lastVerifiedAt DateTime?
+  gatewayMode String?
   id          String   @id @default(cuid())
   orderId     String
   provider    String
