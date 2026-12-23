@@ -31,8 +31,20 @@ jobs:
       - name: Verify pinned npm version
         run: test "$(npm --version)" = 11.21.3
       - run: npm ci
-      - name: Install adapter in temporary CI checkout
-        run: npm install --no-save --package-lock=false --ignore-scripts @opennextjs/cloudflare wrangler
+      - name: Resolve compatible Cloudflare candidate (temporary checkout)
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-exact next@15.5.31 @opennextjs/cloudflare@1.21.2
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@15.5.31 wrangler@latest
+          npm ci
+          npm ls next @opennextjs/cloudflare wrangler
+      - name: Export candidate for review
+        run: |
+          node -e 'for(const name of ["package.json","package-lock.json"]){const data=require("node:zlib").gzipSync(require("node:fs").readFileSync(name)).toString("base64");for(let i=0;i<data.length;i+=4000)console.log("NOVARA_CF_PATCH "+name+" "+i+" "+data.slice(i,i+4000))}'
+      - name: Audit production candidate
+        run: npm audit --omit=dev
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npx tsx --test tests/hyperpay-live.test.ts
       - name: Configure adapter
         run: printf 'import { defineCloudflareConfig } from "@opennextjs/cloudflare";\nexport default defineCloudflareConfig();\n' > open-next.config.ts
       - name: Build Cloudflare bundle
