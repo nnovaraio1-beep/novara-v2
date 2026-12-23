@@ -17,6 +17,7 @@ export interface Package {
   communityEn?: string; communityAr?: string; reportEn?: string; reportAr?: string;
   revisionsEn?: string; revisionsAr?: string; noteEn?: string; noteAr?: string;
   popular?: boolean;
+  addToCart?: boolean; buyNow?: boolean;
 }
 
 export const PACKAGES: Package[] = [

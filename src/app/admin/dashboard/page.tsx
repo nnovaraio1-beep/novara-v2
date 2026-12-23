@@ -28,7 +28,7 @@ export default async function AdminDashboard() {
   const stats = [
     { label: "Total orders", value: String(orders), href: "/admin/orders" },
     { label: "Revenue (confirmed)", value: formatPrice(Math.round(revenueFils / 1000), "en"), href: "/admin/orders" },
-    { label: "Pending quotations", value: String(pendingQuotes), href: "/admin/quotations" },
+    { label: "Pending quotations", value: String(pendingQuotes), href: null },
     { label: "Customers", value: String(customers), href: "/admin/customers" },
     { label: "Unread submissions", value: String(unreadForms), href: "/admin/forms" },
   ];
@@ -39,14 +39,13 @@ export default async function AdminDashboard() {
       <p style={{ color: A.muted, marginTop: 6, fontSize: 14 }}>Welcome back, {admin.name}.</p>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 16, marginTop: 24 }}>
-        {stats.map((s) => (
-          <Link key={s.label} href={s.href} style={{ textDecoration: "none" }}>
-            <div style={{ background: A.surface, border: `1px solid ${A.border}`, borderRadius: 14, padding: 20 }}>
+        {stats.map((s) => {
+          const card = <div style={{ background: A.surface, border: `1px solid ${A.border}`, borderRadius: 14, padding: 20 }}>
               <p style={{ fontSize: 12, color: A.dim, textTransform: "uppercase", letterSpacing: "0.07em", margin: 0 }}>{s.label}</p>
               <p style={{ fontSize: 28, fontWeight: 800, margin: "10px 0 0", color: A.text }}>{s.value}</p>
-            </div>
-          </Link>
-        ))}
+            </div>;
+          return s.href ? <Link key={s.label} href={s.href} style={{ textDecoration: "none" }}>{card}</Link> : <div key={s.label}>{card}</div>;
+        })}
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginTop: 24 }} className="admin-dash-cols">

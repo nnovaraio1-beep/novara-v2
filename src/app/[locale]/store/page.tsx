@@ -8,7 +8,9 @@ import { PageHeader } from "@/components/page-header";
 import { PackageCard } from "@/components/package-card";
 import { Reveal } from "@/components/reveal";
 import { CATEGORIES, categoryTitle, categoryIntro } from "@/data/categories";
-import { packagesByCategory, pkgTitle, pkgBestFor, pkgFeatures } from "@/data/packages";
+import { pkgTitle, pkgBestFor, pkgFeatures } from "@/data/packages";
+import { getPublicPackages } from "@/server/package-catalog";
+export const dynamic = "force-dynamic";
 import { formatPrice } from "@/lib/pricing";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
@@ -20,6 +22,7 @@ export default async function StorePage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("store");
+  const packages = await getPublicPackages();
 
   return (
     <>
@@ -27,7 +30,7 @@ export default async function StorePage({ params }: { params: Promise<{ locale: 
       <div className="nv-corporate-surface"><div className="container-x pb-28">
         <nav aria-label={locale === "ar" ? "أقسام المتجر" : "Store categories"} className="nv-shop-nav">{CATEGORIES.map(cat => <a key={cat.key} href={"#"+cat.key} className="btn btn-secondary btn-md">{categoryTitle(cat, locale)}</a>)}</nav>
         {CATEGORIES.map((cat, ci) => {
-          const rows = packagesByCategory(cat.key);
+          const rows = packages.filter(p => p.category === cat.key);
           if (rows.length === 0) return null;
           return (
             <section key={cat.key} id={cat.key} className={`scroll-mt-28 ${ci > 0 ? "mt-24" : "mt-16"}`}>

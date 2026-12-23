@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { getPublicServices } from "@/server/service-catalog";
 export const dynamic = "force-dynamic";
-import { packageSlugs } from "@/data/packages";
+import { getPublicPackages } from "@/server/package-catalog";
 import { postSlugs } from "@/data/blog";
 import { projectSlugs } from "@/data/portfolio";
 
@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths = ["", "services", "store", "social-media", "portfolio", "about", "contact", "blog", "faq", "privacy", "terms", "refund-policy", "delivery-policy"];
   const dynamic = [
     ...(await getPublicServices()).map((s) => `services/${s.slug}`),
-    ...packageSlugs().map((s) => `store/${s}`),
+    ...(await getPublicPackages()).map(p => `store/${p.slug}`),
     ...postSlugs().map((s) => `blog/${s}`),
     ...projectSlugs().map((s) => `portfolio/${s}`),
   ];

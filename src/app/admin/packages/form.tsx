@@ -9,6 +9,7 @@ export interface PackageFormData {
   id?: string; slug: string; categoryKey: string; titleEn: string; titleAr: string; descriptionEn: string; descriptionAr: string;
   priceFils: number | null; salePriceFils: number | null; billingType: string; timelineEn: string; timelineAr: string;
   platforms: number | null; posts: number | null; stories: number | null; reels: number | null; aiVideos: number | null;
+  featuresEn: string; featuresAr: string;
   status: string; order: number; popular: boolean; featured: boolean; quoteOnly: boolean; addToCart: boolean; buyNow: boolean;
 }
 
@@ -41,6 +42,10 @@ export function PackageForm({ initial, categories }: { initial: PackageFormData;
       <div style={{ display: "grid", gap: 16, gridTemplateColumns: "1fr 1fr" }}>
         <Field label="Description (English)" error={errors.descriptionEn}><Textarea name="descriptionEn" defaultValue={initial.descriptionEn} required /></Field>
         <Field label="Description (Arabic)" error={errors.descriptionAr}><Textarea name="descriptionAr" defaultValue={initial.descriptionAr} required dir="rtl" /></Field>
+      </div>
+      <div style={{ display: "grid", gap: 16, gridTemplateColumns: "1fr 1fr" }}>
+        <Field label="Included features (English)" hint="One feature per line"><Textarea name="featuresEn" defaultValue={initial.featuresEn} /></Field>
+        <Field label="Included features (Arabic)" hint="One feature per line"><Textarea name="featuresAr" defaultValue={initial.featuresAr} dir="rtl" /></Field>
       </div>
       <div style={{ display: "grid", gap: 16, gridTemplateColumns: "1fr 1fr 1fr" }}>
         <Field label="Slug" error={errors.slug}><Input name="slug" defaultValue={initial.slug} required /></Field>
@@ -80,4 +85,4 @@ export function PackageForm({ initial, categories }: { initial: PackageFormData;
   );
 }
 
-export const EMPTY_PACKAGE: PackageFormData = { slug: "", categoryKey: "", titleEn: "", titleAr: "", descriptionEn: "", descriptionAr: "", priceFils: null, salePriceFils: null, billingType: "once", timelineEn: "", timelineAr: "", platforms: null, posts: null, stories: null, reels: null, aiVideos: null, status: "draft", order: 0, popular: false, featured: false, quoteOnly: false, addToCart: true, buyNow: true };
+export const EMPTY_PACKAGE: PackageFormData = { slug: "", categoryKey: "", titleEn: "", titleAr: "", descriptionEn: "", descriptionAr: "", featuresEn: "", featuresAr: "", priceFils: null, salePriceFils: null, billingType: "once", timelineEn: "", timelineAr: "", platforms: null, posts: null, stories: null, reels: null, aiVideos: null, status: "draft", order: 0, popular: false, featured: false, quoteOnly: false, addToCart: true, buyNow: true };

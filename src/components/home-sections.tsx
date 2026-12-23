@@ -6,7 +6,7 @@ import { PROJECTS, projTitle, projSummary } from "@/data/portfolio";
 import { Reveal, SectionHeading } from "./reveal";
 import { ServiceCard } from "./service-card";
 import { getPublicServices } from "@/server/service-catalog";
-import { socialTiers } from "@/data/packages";
+import { getPublicSocialTiers } from "@/server/package-catalog";
 import { formatPrice } from "@/lib/pricing";
 
 const CAPS = [
@@ -68,7 +68,8 @@ export async function FeaturedServices() {
 export async function FeaturedPackages() {
   const t = await getTranslations("featuredPackages");
   const locale = await getLocale();
-  const tiers = socialTiers();
+  const tiers = await getPublicSocialTiers();
+  if (!tiers.length) return null;
   return (
     <section className="container-x section">
       <SectionHeading eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />

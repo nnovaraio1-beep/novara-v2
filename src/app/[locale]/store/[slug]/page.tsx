@@ -6,7 +6,9 @@ import { routing, type Locale } from "@/i18n/routing";
 import { itemMetadata } from "@/lib/seo";
 import { Check, Clock } from "lucide-react";
 import { CATEGORIES, categoryTitle } from "@/data/categories";
-import { getPackage, packageSlugs, packagesByCategory, pkgTitle, pkgBestFor, pkgFeatures, pkgTimeline } from "@/data/packages";
+import { packageSlugs, pkgTitle, pkgBestFor, pkgFeatures, pkgTimeline } from "@/data/packages";
+import { getPublicPackage, getPublicPackages } from "@/server/package-catalog";
+export const dynamic = "force-dynamic";
 import { PurchasePanel } from "@/components/purchase-panel";
 import { PackageCard } from "@/components/package-card";
 import { MobileBuyBar } from "@/components/purchase-panel";
@@ -17,18 +19,18 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
   const { locale, slug } = await params;
-  const p = getPackage(slug); if (!p) return {};
+  const p = await getPublicPackage(slug); if (!p) return {};
   return itemMetadata(locale, `store/${slug}`, locale === "ar" ? p.titleAr : p.titleEn, locale === "ar" ? p.descriptionAr : p.descriptionEn, p.image);
 }
 
 export default async function PackageDetail({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const p = getPackage(slug);
+  const p = await getPublicPackage(slug);
   if (!p) notFound();
   const t = await getTranslations("packageDetail");
   const ar = locale === "ar";
-  const related = packagesByCategory(p.category).filter((x) => x.slug !== p.slug).slice(0, 3);
+  const related = (await getPublicPackages()).filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3);
   const note = ar ? p.noteAr : p.noteEn;
   const category = CATEGORIES.find(c => c.key === p.category);
 

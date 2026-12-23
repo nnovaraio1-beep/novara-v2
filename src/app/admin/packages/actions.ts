@@ -19,6 +19,8 @@ const schema = v.object({
 
   descriptionEn: v.string({ min: 1, max: 4000 }),
   descriptionAr: v.string({ min: 1, max: 4000 }),
+  featuresEn: v.optional(v.string({ max: 6000 })),
+  featuresAr: v.optional(v.string({ max: 6000 })),
 
   priceFils: v.optional(
     v.int({ min: 0, max: 100_000_000 })
@@ -109,6 +111,8 @@ function fromForm(fd: FormData) {
 
     descriptionEn: parsed.descriptionEn,
     descriptionAr: parsed.descriptionAr,
+    featuresEn: (parsed.featuresEn ?? "").split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 50),
+    featuresAr: (parsed.featuresAr ?? "").split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 50),
 
     priceFils: parsed.priceFils ?? null,
     salePriceFils: parsed.salePriceFils ?? null,
@@ -156,6 +160,11 @@ export async function createPackage(
         });
 
       revalidatePath("/admin/packages");
+      for (const locale of ["ar", "en"]) {
+        revalidatePath(`/${locale}/store`);
+        revalidatePath(`/${locale}/social-media`);
+        revalidatePath(`/${locale}`);
+      }
       revalidatePath("/en/store");
       revalidatePath("/ar/store");
 
@@ -207,6 +216,11 @@ export async function updatePackage(
       });
 
       revalidatePath("/admin/packages");
+      for (const locale of ["ar", "en"]) {
+        revalidatePath(`/${locale}/store`);
+        revalidatePath(`/${locale}/social-media`);
+        revalidatePath(`/${locale}`);
+      }
 
       if (before?.slug) {
         revalidatePath(
@@ -244,6 +258,11 @@ export async function softDeletePackage(
       });
 
       revalidatePath("/admin/packages");
+      for (const locale of ["ar", "en"]) {
+        revalidatePath(`/${locale}/store`);
+        revalidatePath(`/${locale}/social-media`);
+        revalidatePath(`/${locale}`);
+      }
     }
   );
 }
@@ -271,6 +290,11 @@ export async function restorePackage(
       });
 
       revalidatePath("/admin/packages");
+      for (const locale of ["ar", "en"]) {
+        revalidatePath(`/${locale}/store`);
+        revalidatePath(`/${locale}/social-media`);
+        revalidatePath(`/${locale}`);
+      }
     }
   );
 }
@@ -339,6 +363,11 @@ export async function duplicatePackage(
       });
 
       revalidatePath("/admin/packages");
+      for (const locale of ["ar", "en"]) {
+        revalidatePath(`/${locale}/store`);
+        revalidatePath(`/${locale}/social-media`);
+        revalidatePath(`/${locale}`);
+      }
     }
   );
 }

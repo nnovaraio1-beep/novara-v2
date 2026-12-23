@@ -1,6 +1,6 @@
 // NOTE: `import "server-only"` belongs here but isn't installed; this module is
 // imported only from route handlers / server components. Add it on first install.
-import { PACKAGES } from "@/data/packages";
+import { getPublicPackages } from "@/server/package-catalog";
 import { ADDONS } from "@/data/addons";
 import { getPublicServices } from "@/server/service-catalog";
 
@@ -12,7 +12,6 @@ import { getPublicServices } from "@/server/service-catalog";
  * Money is whole JOD in the data files; we compute in fils (×1000) to avoid
  * float drift, then the UI formats back to JOD.
  */
-const PKG = new Map(PACKAGES.map((p) => [p.slug, p]));
 const ADD = new Map(ADDONS.map((a) => [a.slug, a]));
 
 export interface RawLine { slug: string; kind: "package" | "service"; quantity?: number; addons?: string[] }
@@ -45,6 +44,7 @@ function applyCoupon(subtotalFils: number, code?: string): number {
 }
 
 export async function resolveOrder(rawLines: RawLine[], coupon?: string): Promise<ResolvedOrder> {
+  const PKG = new Map((await getPublicPackages()).filter(p => p.addToCart !== false || p.buyNow !== false).map(p => [p.slug, p]));
   const SVC = new Map((await getPublicServices()).filter(s => s.purchasable !== false).map(s => [s.slug, s]));
   const lines: ResolvedLine[] = [];
 
@@ -76,5 +76,5 @@ export async function resolveOrder(rawLines: RawLine[], coupon?: string): Promis
   return { lines, subtotalFils, discountFils, taxFils, totalFils: taxable + taxFils, currency: "JOD", requiresQuote, hasSubscription };
 }
 
-export const packageExists = (slug: string) => PKG.has(slug);
+export const packageExists = async (slug: string) => (await getPublicPackages()).some(p => p.slug === slug && (p.addToCart !== false || p.buyNow !== false));
 export const serviceExists = async (slug: string) => (await getPublicServices()).some(s => s.slug === slug && s.purchasable !== false);

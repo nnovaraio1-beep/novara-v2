@@ -6,7 +6,9 @@ import { Link } from "@/i18n/navigation";
 import { Check } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { Reveal } from "@/components/reveal";
-import { socialTiers, enterpriseSocial, pkgTitle, pkgFeatures } from "@/data/packages";
+import { pkgTitle, pkgFeatures } from "@/data/packages";
+import { getPublicPackages } from "@/server/package-catalog";
+export const dynamic = "force-dynamic";
 import { formatPrice } from "@/lib/pricing";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
@@ -18,8 +20,9 @@ export default async function SocialMediaPage({ params }: { params: Promise<{ lo
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("social");
-  const tiers = socialTiers();
-  const ent = enterpriseSocial();
+  const packages = await getPublicPackages();
+  const tiers = packages.filter(p => p.category === "social-monthly");
+  const ent = packages.find(p => p.slug === "enterprise-social");
 
   return (
     <>
@@ -41,16 +44,16 @@ export default async function SocialMediaPage({ params }: { params: Promise<{ lo
           ))}
         </div>
 
-        <Reveal>
+        {ent && <Reveal>
           <div className="mt-8 card grid items-center gap-8 p-8 lg:grid-cols-[1.4fr_1fr] lg:p-12">
             <div>
               <span className="rounded-full border border-[var(--border-hairline)] px-3 py-1.5 text-[13px] text-[var(--color-brand-light)]">{t("enterpriseTag")}</span>
               <h2 className="t-card mt-5 font-[family-name:var(--font-display)]">{pkgTitle(ent, locale)}</h2>
               <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">{pkgFeatures(ent, locale).map((f) => (<li key={f} className="flex items-start gap-2.5 text-[14px] text-[var(--color-text-muted)]"><Check className="mt-1 size-3.5 shrink-0 text-[var(--color-brand-light)]" aria-hidden />{f}</li>))}</ul>
             </div>
-            <div className="text-center lg:text-start"><p className="font-[family-name:var(--font-display)] text-[28px] font-extrabold">{formatPrice(null, locale)}</p><Link href={`/store/${ent.slug}`} className="btn btn-primary btn-lg mt-6 w-full lg:w-auto">{t("requestQuote")}</Link></div>
+            <div className="text-center lg:text-start"><p className="font-[family-name:var(--font-display)] text-[28px] font-extrabold">{formatPrice(ent.price, locale, ent.billingType)}</p><Link href={`/store/${ent.slug}`} className="btn btn-primary btn-lg mt-6 w-full lg:w-auto">{t("requestQuote")}</Link></div>
           </div>
-        </Reveal>
+        </Reveal>}
 
         <p className="nv-notice mt-8 rounded-[var(--radius-md)] border border-amber-500/30 bg-amber-500/[0.08] p-5 text-center text-[15px] font-medium text-amber-200">{t("adSpendNote")}</p>
       </div></section>

@@ -6,15 +6,15 @@ import { Trash2, Minus, Plus, ArrowRight, ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/pricing";
 import type { Service } from "@/data/services";
-import { PACKAGES } from "@/data/packages";
+import type { Package } from "@/data/packages";
 import { ADDONS, addonTitle } from "@/data/addons";
 
-export function CartView({ services }: { services: Service[] }) {
+export function CartView({ services, packages }: { services: Service[]; packages: Package[] }) {
   const t = useTranslations("cart");
   const locale = useLocale();
   const cart = useCart();
   const addonPrice = new Map(ADDONS.map((a) => [a.slug, a.price]));
-  const rows = cart.lines.map((line) => ({ line, pkg: PACKAGES.find((p) => p.slug === line.slug) ?? services.find(s => s.slug === line.slug && s.purchasable !== false) })).filter((r): r is { line: typeof r.line; pkg: NonNullable<typeof r.pkg> } => Boolean(r.pkg));
+  const rows = cart.lines.map((line) => ({ line, pkg: packages.find((p) => p.slug === line.slug && (p.addToCart !== false || p.buyNow !== false)) ?? services.find(s => s.slug === line.slug && s.purchasable !== false) })).filter((r): r is { line: typeof r.line; pkg: NonNullable<typeof r.pkg> } => Boolean(r.pkg));
   const subtotal = rows.reduce((s, { line, pkg }) => pkg.price === null ? s : s + pkg.price * line.quantity + line.addons.reduce((a, k) => a + (addonPrice.get(k) ?? 0), 0), 0);
   const requiresQuote = rows.some((r) => r.pkg.price === null);
 

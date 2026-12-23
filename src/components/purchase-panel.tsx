@@ -16,7 +16,7 @@ export function PurchasePanel({ pkg }: { pkg: Package }) {
   const [selected, setSelected] = useState<string[]>([]);
   const [added, setAdded] = useState(false);
   const [busy, setBusy] = useState(false);
-  const custom = pkg.price === null;
+  const custom = pkg.price === null || (pkg.addToCart === false && pkg.buyNow === false);
   const addonTotal = ADDONS.filter((a) => selected.includes(a.slug)).reduce((s, a) => s + a.price, 0);
   const total = (pkg.price ?? 0) + addonTotal;
   const line = () => ({ slug: pkg.slug, quantity: 1, addons: selected, billing: pkg.billingType });
@@ -50,8 +50,8 @@ export function PurchasePanel({ pkg }: { pkg: Package }) {
           <button onClick={() => router.push("/contact")} className="btn btn-primary btn-lg w-full">{t("requestQuote")}</button>
         ) : (
           <>
-            <button onClick={() => { setBusy(true); cart.add(line()); router.push("/cart"); }} disabled={busy} className="btn btn-primary btn-lg w-full">{busy && <Loader2 className="size-4 animate-spin" aria-hidden />}{t("buyNow")}</button>
-            <button onClick={() => { cart.add(line()); setAdded(true); setTimeout(() => setAdded(false), 2000); }} className="btn btn-secondary btn-lg w-full">{added ? <Check className="size-4" aria-hidden /> : <ShoppingCart className="size-4" aria-hidden />}{added ? t("added") : t("addToCart")}</button>
+            {pkg.buyNow !== false && <button onClick={() => { setBusy(true); cart.add(line()); router.push("/cart"); }} disabled={busy} className="btn btn-primary btn-lg w-full">{busy && <Loader2 className="size-4 animate-spin" aria-hidden />}{t("buyNow")}</button>}
+            {pkg.addToCart !== false && <button onClick={() => { cart.add(line()); setAdded(true); setTimeout(() => setAdded(false), 2000); }} className="btn btn-secondary btn-lg w-full">{added ? <Check className="size-4" aria-hidden /> : <ShoppingCart className="size-4" aria-hidden />}{added ? t("added") : t("addToCart")}</button>}
           </>
         )}
       </div>
@@ -65,12 +65,12 @@ export function MobileBuyBar({ pkg }: { pkg: Package }) {
   const locale = useLocale();
   const cart = useCart();
   const router = useRouter();
-  const custom = pkg.price === null;
+  const custom = pkg.price === null || (pkg.addToCart === false && pkg.buyNow === false);
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-hairline)] bg-[var(--color-bg)]/95 p-4 backdrop-blur-xl lg:hidden">
       <div className="container-x flex items-center gap-4">
         <div className="flex-1"><p className="text-[13px] text-[var(--color-text-dim)]">{custom ? t("pricing") : t("total")}</p><p className="text-[19px] font-bold">{formatPrice(pkg.price, locale, pkg.billingType)}</p></div>
-        <button onClick={() => { if (custom) { router.push("/contact"); return; } cart.add({ slug: pkg.slug, quantity: 1, addons: [], billing: pkg.billingType }); router.push("/cart"); }} className="btn btn-primary btn-md shrink-0">{custom ? t("requestQuote") : t("addToCart")}</button>
+        <button onClick={() => { if (custom) { router.push("/contact"); return; } cart.add({ slug: pkg.slug, quantity: 1, addons: [], billing: pkg.billingType }); router.push("/cart"); }} className="btn btn-primary btn-md shrink-0">{custom ? t("requestQuote") : pkg.addToCart === false ? t("buyNow") : t("addToCart")}</button>
       </div>
     </div>
   );
