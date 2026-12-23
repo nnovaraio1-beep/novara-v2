@@ -1,13 +1,12 @@
-name: Cloudflare compatibility (no deployment)
+name: Cloudflare preview validation (no deployment)
 on:
-  pull_request:
-    branches: [main]
+  push:
+    branches: [cloudflare/novara-preview]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   worker-dry-run:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feat/novara-services-admin-refresh'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -31,24 +30,26 @@ jobs:
       - name: Verify pinned npm version
         run: test "$(npm --version)" = 11.21.3
       - run: npm ci
-      - name: Resolve compatible Cloudflare candidate (temporary checkout)
-        run: |
-          npm pkg set 'overrides.terser=5.51.3'
-          npm install --package-lock-only --ignore-scripts --save-exact next@15.5.31 @opennextjs/cloudflare@1.21.2
-          npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@15.5.31 wrangler@4.177.0
-          npm ci
-          npm ls next @opennextjs/cloudflare wrangler
-      - name: Export candidate for review
-        run: |
-          node -e 'for(const name of ["package.json","package-lock.json"]){const data=require("node:zlib").gzipSync(require("node:fs").readFileSync(name)).toString("base64");for(let i=0;i<data.length;i+=4000)console.log("NOVARA_CF_PATCH "+name+" "+i+" "+data.slice(i,i+4000))}'
-      - name: Audit production candidate
-        run: npm audit --omit=dev
+      - run: npm audit --omit=dev
       - run: npm run lint
       - run: npm run typecheck
       - run: npx tsx --test tests/hyperpay-live.test.ts
-      - name: Configure adapter
-        run: printf 'import { defineCloudflareConfig } from "@opennextjs/cloudflare";\nexport default defineCloudflareConfig();\n' > open-next.config.ts
-      - name: Build Cloudflare bundle
-        run: npx --no-install opennextjs-cloudflare build
+      - run: npm run build:worker
       - name: Bundle validation (no credentials or deployment)
         run: npx --no-install wrangler deploy --dry-run --outdir /tmp/novara-worker
+      - name: Smoke-test public and login pages in local Worker
+        run: |
+          env -u DATABASE_URL -u DIRECT_URL npx --no-install wrangler dev --local --ip 127.0.0.1 --port 8787 > /tmp/worker-runtime.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; tail -n 100 /tmp/worker-runtime.log' EXIT
+          for i in $(seq 1 45); do
+            if curl -s --max-time 2 -o /dev/null http://127.0.0.1:8787/en; then break; fi
+            if ! kill -0 "$pid" 2>/dev/null; then exit 1; fi
+            sleep 2
+          done
+          for page in /en /ar /en/services /ar/services /en/login /admin/login; do
+            status=$(curl --max-time 20 -sS -o /tmp/worker-page.html -w '%{http_code}' "http://127.0.0.1:8787$page")
+            echo "$page HTTP $status"
+            test "$status" = 200
+            grep -qi 'novara' /tmp/worker-page.html
+          done
