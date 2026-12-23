@@ -53,7 +53,7 @@ export default async function StorePage({ params }: { params: Promise<{ locale: 
                   </article>
                 </div>
               ) : (
-                <div className="mt-10 grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
+                <div className={`mt-10 grid items-stretch gap-6 md:grid-cols-2 ${rows.length === 4 ? "xl:grid-cols-4" : rows.length === 3 ? "xl:grid-cols-3" : ""}`}>
                   {rows.map((p) => <PackageCard key={p.slug} pkg={p} />)}
                 </div>
               )}
