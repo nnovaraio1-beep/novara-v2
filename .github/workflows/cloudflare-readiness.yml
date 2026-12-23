@@ -1,0 +1,35 @@
+name: Cloudflare compatibility (no deployment)
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  worker-dry-run:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feat/novara-services-admin-refresh'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SITE_URL: https://example.invalid
+      PAYMENT_PROVIDER: ""
+      HYPERPAY_MODE: test
+      HYPERPAY_LIVE_ENABLED: "false"
+      ENABLE_BANK_TRANSFER: "false"
+      AUTH_SECRET: ci-placeholder-not-a-real-secret-123456789
+      ORDER_ACCESS_SECRET: ci-placeholder-not-a-real-secret-123456789
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install adapter in temporary CI checkout
+        run: npm install --no-save --package-lock=false --ignore-scripts @opennextjs/cloudflare wrangler
+      - name: Configure adapter
+        run: printf 'import { defineCloudflareConfig } from "@opennextjs/cloudflare";\nexport default defineCloudflareConfig();\n' > open-next.config.ts
+      - name: Build Cloudflare bundle
+        run: npx --no-install opennextjs-cloudflare build
+      - name: Bundle validation (no credentials or deployment)
+        run: npx --no-install wrangler deploy --dry-run --outdir /tmp/novara-worker
