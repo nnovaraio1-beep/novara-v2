@@ -414,3 +414,48 @@ body { background: #05070e; }
 .nv-service-card .nv-service-visual {background:#dce6f1;}
 .nv-service-detail-head {background:radial-gradient(ellipse at 80% 0%,#2859ab34,transparent 56%),radial-gradient(ellipse at 0% 100%,#376e953d,transparent 64%),#080d18;}
 .nv-package-card .ratio-16-9 {background:#dbe5f0;}
+
+/* NOVARA corporate surface: consistent light enterprise pages and dark brand headers. */
+.nv-corporate-surface {
+  --color-bg:#f4f7fb; --color-bg-elev:#fff; --color-surface:#f1f5fa; --color-surface-2:#e7effb;
+  --color-text:#142039; --color-text-muted:#4d5b70; --color-text-dim:#617086;
+  --color-brand-light:#245ed8; --color-brand-2:#214ea8; --color-border:#dce4ee;
+  --color-border-strong:#b9cbe0; --color-accent:#087b95; --border-hairline:#263d6929; --nv-edge:#d8e2ed;
+  color:#142039; color-scheme:light;
+  background:radial-gradient(ellipse at 94% 0%,#e6f0ffbd,transparent 44%),radial-gradient(ellipse at 4% 70%,#e5eef665,transparent 42%),#f4f7fb;
+}
+.nv-corporate-surface .card,.nv-corporate-surface .glass {
+  background:#fff; border:1px solid #d8e2ed; box-shadow:0 16px 40px #233a6010;
+}
+.nv-corporate-surface .card:hover {border-color:#9db9e5;}
+.nv-corporate-surface .card a:hover,.nv-corporate-surface .btn-ghost{color:#2158bd;}
+.nv-corporate-surface .btn-primary:hover{color:#fff!important;}
+.nv-corporate-surface .btn-secondary{background:#fff;border-color:#b8c8e1;color:#233b62;}
+.nv-corporate-surface .btn-secondary:hover{background:#e8f0fc;border-color:#739fe9;}
+.nv-corporate-surface .t-section,.nv-corporate-surface .t-card{color:#17223a;}
+.nv-corporate-surface .t-label{color:#526780;}
+.nv-corporate-surface .nv-notice{color:#875200;border-color:#e5c87d;background:#fff9e9;}
+.nv-corporate-surface .text-red-300{color:#b42336;}
+.nv-shop-nav{display:flex;flex-wrap:wrap;gap:10px;padding:24px 0 26px;border-bottom:1px solid #263d6929;}
+.nv-corporate-cta{background:radial-gradient(ellipse at 80% 0%,#d8e7ff,transparent 65%),#fff!important;}
+.nv-package-card .nv-package-shade{background:linear-gradient(180deg,#0b14292b,transparent 32%);}
+.nv-package-category{position:absolute;inset-inline-start:14px;top:14px;max-width:calc(100% - 28px);font-size:12px;font-weight:650;background:#fffffff0;border:1px solid white;color:#263852;padding:6px 10px;line-height:1.45;border-radius:8px;box-shadow:0 3px 12px #17213524;}
+.nv-package-card:has(.nv-package-popular) .nv-package-category{max-width:58%;}
+.nv-package-popular{max-width:35%;white-space:normal;line-height:1.4;text-align:center;}
+.nv-package-card,.nv-project-card{transition:transform .25s,border-color .25s,box-shadow .25s;}
+.nv-package-card:hover,.nv-project-card:hover{transform:translateY(-4px);}
+.nv-corporate-surface .nv-pricing-card{box-shadow:0 16px 40px #263e6010;}
+.nv-pricing-card{padding-top:32px;}
+.nv-pricing-card p.text-\[30px\],.nv-pricing-card p.text-\[32px\]{line-height:1.35;overflow-wrap:anywhere;}
+.nv-corporate-photo{aspect-ratio:16/9;border:1px solid #c8d7eb;border-radius:20px;background:#dce6f1;box-shadow:0 16px 40px #233a6018;}
+.nv-about-cta{background:radial-gradient(ellipse at 70% 8%,#1a39773d,transparent 60%),#0b1424;color:#fff;}
+.nv-contact input:not([type=checkbox]),.nv-contact textarea{border-color:#cbd6e5;color:#142039;}
+.nv-contact input:focus,.nv-contact textarea:focus{border-color:#3478ff;box-shadow:0 0 0 3px #3478ff16;}
+@media(max-width:640px){
+  .nv-shop-nav{gap:8px;padding-block:18px;}
+  .nv-shop-nav .btn{font-size:12px;padding:8px 11px;min-height:36px;}
+  .nv-social-intro{gap:12px;}
+  .nv-corporate-photo{border-radius:15px;}
+  .nv-package-card .nv-package-category{font-size:11px;}
+}
+@media(prefers-reduced-motion:reduce){.nv-package-card:hover,.nv-project-card:hover{transform:none;}}

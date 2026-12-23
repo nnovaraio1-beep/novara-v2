@@ -27,7 +27,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ loca
   const related = (await getPublicServices()).filter((x) => x.group === s.group && x.slug !== s.slug).slice(0, 3);
 
   return (
-    <div className="pb-28">
+    <div>
       <section className="nv-service-detail-head">
         <div className="container-x nv-service-detail-grid">
           <div className="nv-detail-copy">
@@ -42,7 +42,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ loca
           </div>
         </div>
       </section>
-      <div className="container-x mt-16 grid gap-12 lg:grid-cols-[1fr_380px] lg:gap-16">
+      <div className="nv-corporate-surface py-16 lg:pb-28"><div className="container-x grid gap-12 lg:grid-cols-[1fr_380px] lg:gap-16">
         <div>
           <section><h2 className="t-card font-[family-name:var(--font-display)]">{t("overview")}</h2><p className="t-body mt-5 leading-relaxed text-[var(--color-text-muted)]">{ar ? s.descriptionAr : s.descriptionEn}</p></section>
           <section className="mt-14"><h2 className="t-card font-[family-name:var(--font-display)]">{t("deliverables")}</h2><ul className="mt-6 grid gap-3 sm:grid-cols-2">{(ar ? s.featuresAr : s.featuresEn).map((f) => (<li key={f} className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 text-[15px] text-[var(--color-text-muted)]"><Check className="mt-0.5 size-4 shrink-0 text-[var(--color-brand-light)]" aria-hidden />{f}</li>))}</ul></section>
@@ -50,7 +50,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ loca
           {related.length > 0 && (<section className="mt-14"><h2 className="t-card font-[family-name:var(--font-display)]">{t("related")}</h2><div className="mt-6 grid gap-6 sm:grid-cols-3">{related.map((r) => (<Link key={r.slug} href={`/services/${r.slug}`} className="card group overflow-hidden"><div className="ratio-16-9 relative overflow-hidden"><Image unoptimized={r.image.startsWith("/images/services-v4/") || r.image.startsWith("https:") || r.image.startsWith("/api/media/")} src={r.image} alt={ar ? r.titleAr : r.titleEn} fill sizes="33vw" loading="lazy" className="object-cover transition-transform duration-700 group-hover:scale-105" /></div><div className="p-5"><p className="font-semibold">{ar ? r.titleAr : r.titleEn}</p></div></Link>))}</div></section>)}
         </div>
         <aside><div className="sticky top-28 glass rounded-[var(--radius-lg)] p-7"><p className="t-label text-[var(--color-text-dim)]">{t("from")}</p><p className="text-[36px] font-extrabold text-[var(--color-brand-light)]">{formatPrice(s.price, locale, s.billingType)}</p><p className="mt-4 flex items-center gap-2 text-[14px] text-[var(--color-text-dim)]"><Clock className="size-4" aria-hidden />{ar ? s.timelineAr : s.timelineEn}</p><div className="mt-7 flex flex-col gap-3"><ServiceBuyButton service={s} /><Link href="/contact" className="btn btn-secondary btn-lg w-full">{t("requestQuote")}</Link><Link href="/store" className="btn btn-secondary btn-md w-full">{t("viewPackages")}</Link></div></div></aside>
-      </div>
+      </div></div>
     </div>
   );
 }

@@ -27,7 +27,7 @@ export async function FeaturedWork() {
       </div>
       <div className="nv-work-grid">
         {work.map((p, i) => <Link href={`/portfolio/${p.slug}`} className={`nv-work-card nv-work-${i}`} key={p.slug}>
-          <Image src={p.image} alt={projTitle(p, locale)} fill sizes="(max-width: 768px) 100vw, 55vw" className="nv-work-img" />
+          <Image unoptimized src={p.image} alt={projTitle(p, locale)} fill sizes="(max-width: 768px) 100vw, 55vw" className="nv-work-img" />
           <div className="nv-work-shade" /><div className="nv-work-label">{t("conceptBadge")}</div>
           <div className="nv-work-info"><div><h3>{projTitle(p, locale)}</h3><p>{projSummary(p, locale)}</p></div><span className="nv-work-arrow"><ArrowUpRight className="size-5 flip-rtl" aria-hidden /></span></div>
         </Link>)}
@@ -74,7 +74,7 @@ export async function FeaturedPackages() {
       <SectionHeading eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
       <div className="mt-16 grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-4">
         {tiers.map((p) => (
-          <article key={p.slug} className={`relative flex h-full flex-col rounded-[var(--radius-lg)] border bg-[var(--color-bg-elev)] p-7 ${p.popular ? "border-[var(--color-brand)]/60" : "border-[var(--border-hairline)]"}`}>
+          <article key={p.slug} className={`nv-pricing-card relative flex h-full flex-col rounded-[var(--radius-lg)] border bg-[var(--color-bg-elev)] p-7 ${p.popular ? "border-[var(--color-brand)]/60" : "border-[var(--border-hairline)]"}`}>
             {p.popular && <span className="absolute -top-3 start-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-[var(--color-brand)] to-[var(--color-brand-2)] px-4 py-1.5 text-[13px] font-semibold text-white">{t("popular")}</span>}
             <h3 className="text-[22px] font-bold">{locale === "ar" ? p.titleAr : p.titleEn}</h3>
             <p className="clamp-2 mt-2 min-h-[44px] text-[14px] text-[var(--color-text-dim)]">{locale === "ar" ? p.bestForAr : p.bestForEn}</p>

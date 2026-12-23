@@ -17,7 +17,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
-      <section className="container-x section-sm grid gap-12 lg:grid-cols-[1fr_360px]">
+      <section className="nv-corporate-surface nv-contact section-sm"><div className="container-x grid gap-12 lg:grid-cols-[1fr_360px]">
         <ContactForm />
         <aside className="space-y-4">
           {([
@@ -33,7 +33,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               : (<div key={i} className="card flex items-start gap-4 p-6">{inner}</div>);
           })}
         </aside>
-      </section>
+      </div></section>
     </>
   );
 }

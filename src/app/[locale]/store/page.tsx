@@ -24,7 +24,8 @@ export default async function StorePage({ params }: { params: Promise<{ locale: 
   return (
     <>
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
-      <div className="container-x pb-28">
+      <div className="nv-corporate-surface"><div className="container-x pb-28">
+        <nav aria-label={locale === "ar" ? "أقسام المتجر" : "Store categories"} className="nv-shop-nav">{CATEGORIES.map(cat => <a key={cat.key} href={"#"+cat.key} className="btn btn-secondary btn-md">{categoryTitle(cat, locale)}</a>)}</nav>
         {CATEGORIES.map((cat, ci) => {
           const rows = packagesByCategory(cat.key);
           if (rows.length === 0) return null;
@@ -38,7 +39,7 @@ export default async function StorePage({ params }: { params: Promise<{ locale: 
               {rows.length === 1 ? (
                 <div className="mt-10">
                   <article className="card grid overflow-hidden lg:grid-cols-2">
-                    <div className="ratio-4-3 relative lg:aspect-auto"><Image src={rows[0].image} alt={pkgTitle(rows[0], locale)} fill sizes="(max-width:1024px) 100vw, 680px" loading="lazy" className="object-cover" /></div>
+                    <div className="ratio-4-3 relative lg:aspect-auto"><Image unoptimized={rows[0].image.startsWith("/images/services-v4/")} src={rows[0].image} alt={pkgTitle(rows[0], locale)} fill sizes="(max-width:1024px) 100vw, 680px" loading="lazy" className="object-cover" /></div>
                     <div className="flex flex-col justify-center p-8 lg:p-12">
                       {rows[0].popular && <span className="mb-4 w-fit rounded-full bg-gradient-to-r from-[var(--color-brand)] to-[var(--color-brand-2)] px-3 py-1.5 text-[13px] font-semibold text-white">{t("popular")}</span>}
                       <h3 className="t-card font-[family-name:var(--font-display)]">{pkgTitle(rows[0], locale)}</h3>
@@ -61,7 +62,7 @@ export default async function StorePage({ params }: { params: Promise<{ locale: 
         })}
 
         <Reveal>
-          <div className="mt-24 relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-bg-elev)] px-8 py-16 text-center lg:px-16">
+          <div className="nv-corporate-cta mt-24 relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-bg-elev)] px-8 py-16 text-center lg:px-16">
             <div className="grid-bg absolute inset-0 opacity-60" aria-hidden />
             <div className="relative">
               <h2 className="t-section mx-auto max-w-3xl font-[family-name:var(--font-display)]">{t("customTitle")}</h2>
@@ -70,7 +71,7 @@ export default async function StorePage({ params }: { params: Promise<{ locale: 
             </div>
           </div>
         </Reveal>
-      </div>
+      </div></div>
     </>
   );
 }
