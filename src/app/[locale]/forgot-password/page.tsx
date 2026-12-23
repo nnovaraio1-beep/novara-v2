@@ -10,8 +10,8 @@ export default async function ForgotPasswordPage({ params }: { params: Promise<{
   const { locale } = await params; setRequestLocale(locale);
   const t = await getTranslations("auth");
   return (
-    <AuthShell title={t("forgotTitle")} subtitle={t("forgotSubtitle")} footer={<Link href="/login" className="text-[--color-brand-light] underline underline-offset-4">{t("backToLogin")}</Link>}>
-      <div className="space-y-5"><p className="text-[15px] leading-relaxed text-[--color-text-muted]">{t("resetSupport")}</p><a href="mailto:hello@nnovara.io" className="btn btn-primary btn-lg w-full">hello@nnovara.io</a><p className="text-[13px] leading-relaxed text-[--color-text-dim]">{t("resetSafety")}</p></div>
+    <AuthShell title={t("forgotTitle")} subtitle={t("forgotSubtitle")} footer={<Link href="/login" className="text-[var(--color-brand-light)] underline underline-offset-4">{t("backToLogin")}</Link>}>
+      <div className="space-y-5"><p className="text-[15px] leading-relaxed text-[var(--color-text-muted)]">{t("resetSupport")}</p><a href="mailto:hello@nnovara.io" className="btn btn-primary btn-lg w-full">hello@nnovara.io</a><p className="text-[13px] leading-relaxed text-[var(--color-text-dim)]">{t("resetSafety")}</p></div>
     </AuthShell>
   );
 }

@@ -26,12 +26,12 @@ export function LoginForm({ labels }: { labels: { email: string; password: strin
 
   return (
     <form className="space-y-5" onSubmit={onSubmit}>
-      {error && <div role="alert" className="rounded-[--radius-sm] border border-red-500/40 bg-red-500/10 px-4 py-3 text-[14px] text-red-300">{error}</div>}
-      <label className="block"><span className="t-label text-[--color-text-dim]">{labels.email}</span>
-        <input type="email" name="email" required autoComplete="email" className="mt-2 h-12 w-full rounded-[--radius-sm] border border-[--border-hairline] bg-[--color-bg] px-4 outline-none focus:border-[--color-brand]/60" /></label>
+      {error && <div role="alert" className="rounded-[var(--radius-sm)] border border-red-500/40 bg-red-500/10 px-4 py-3 text-[14px] text-red-300">{error}</div>}
+      <label className="block"><span className="t-label text-[var(--color-text-dim)]">{labels.email}</span>
+        <input type="email" name="email" required autoComplete="email" className="mt-2 h-12 w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--color-bg)] px-4 outline-none focus:border-[var(--color-brand)]/60" /></label>
       <PasswordField label={labels.password} name="password" autoComplete="current-password" />
       <div className="flex items-center justify-between text-[14px]">
-        <label className="flex items-center gap-2 text-[--color-text-muted]"><input type="checkbox" name="remember" className="size-4 accent-[--color-brand]" />{labels.remember}</label>
+        <label className="flex items-center gap-2 text-[var(--color-text-muted)]"><input type="checkbox" name="remember" className="size-4 accent-[var(--color-brand)]" />{labels.remember}</label>
       </div>
       <button type="submit" disabled={loading} className="btn btn-primary btn-lg w-full">{loading ? "…" : labels.signIn}</button>
     </form>

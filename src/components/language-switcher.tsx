@@ -18,7 +18,7 @@ export function LanguageSwitcher() {
   return (
     <button
       onClick={() => router.replace(pathname, { locale: other })}
-      className="inline-flex items-center gap-2 rounded-xl border border-[--border-hairline] px-3.5 py-2.5 text-[14px] font-medium text-[--color-text-muted] transition-colors hover:text-[--color-text]"
+      className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-hairline)] px-3.5 py-2.5 text-[14px] font-medium text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)]"
       aria-label={label}
     >
       <Languages className="size-4" aria-hidden />

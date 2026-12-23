@@ -11,7 +11,7 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params; setRequestLocale(locale);
   const t = await getTranslations("auth");
   return (
-    <AuthShell title={t("loginTitle")} subtitle={t("loginSubtitle")} footer={<>{t("noAccount")} <Link href="/register" className="text-[--color-brand-light] underline underline-offset-4">{t("register")}</Link></>}>
+    <AuthShell title={t("loginTitle")} subtitle={t("loginSubtitle")} footer={<>{t("noAccount")} <Link href="/register" className="text-[var(--color-brand-light)] underline underline-offset-4">{t("register")}</Link></>}>
       <LoginForm labels={{ email: t("email"), password: t("password"), remember: t("remember"), forgot: t("forgot"), signIn: t("signIn") }} />
     </AuthShell>
   );

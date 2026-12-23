@@ -17,17 +17,17 @@
     "faq": "FAQ"
   },
   "hero": {
-    "eyebrow": "Technology · Creative · Digital Marketing",
-    "titleA": "We build the brand, the platform and the",
-    "titleHighlight": "growth behind it.",
-    "subtitle": "NOVARA is a technology, creative and digital marketing company . Strategy, design and engineering under one team — measured against results you can actually .",
+    "eyebrow": "DIGITAL STRATEGY  /  CREATIVE  /  TECHNOLOGY",
+    "titleA": "Ideas beyond",
+    "titleHighlight": "the ordinary.",
+    "subtitle": "We design distinctive brands, build powerful digital platforms and create experiences that move businesses forward.",
     "primary": "Start a project",
     "secondary": "Explore the store",
     "imageAlt": "A managed social media presence, planned and designed by NOVARA",
     "trust": {
-      "a": "Bilingual, RTL-first delivery",
-      "b": "Fixed scope, written up front",
-      "c": "No fake metrics, ever"
+      "a": "Arabic & English expertise",
+      "b": "Strategy to launch",
+      "c": "Transparent delivery"
     }
   },
   "capabilities": {
@@ -41,8 +41,8 @@
   },
   "featuredServices": {
     "eyebrow": "Services",
-    "title": "Capabilities that ship, not slideware",
-    "lead": "Six core practices, each measured before anything goes live. Explore what a partnership looks like in each.",
+    "title": "Everything your digital future needs.",
+    "lead": "From a memorable identity to a high-performance platform, see how our capabilities fit together.",
     "viewAll": "View all services"
   },
   "featuredPackages": {
@@ -55,7 +55,7 @@
   },
   "why": {
     "eyebrow": "Why NOVARA",
-    "title": "Built to be owned, not rented",
+    "title": "A creative partner. An engineering team.",
     "a": {
       "title": "One team, one accountability",
       "body": "Strategy, creative and engineering sit together, so nothing gets lost in a hand-off between agencies."
@@ -460,7 +460,13 @@
     "acceptTerms": "I accept the terms of service",
     "acceptPrivacy": "I accept the privacy policy",
     "consentIntro": "I have read and agree to the",
-    "policyLinks": { "terms": "Terms & Conditions", "privacy": "Privacy Policy", "refund": "Refund & Cancellation Policy", "and": "and", "delivery": "Service Delivery / Fulfillment Policy" },
+    "policyLinks": {
+      "terms": "Terms & Conditions",
+      "privacy": "Privacy Policy",
+      "refund": "Refund & Cancellation Policy",
+      "and": "and",
+      "delivery": "Service Delivery / Fulfillment Policy"
+    },
     "back": "Back",
     "next": "Continue",
     "placeOrder": "Place order",

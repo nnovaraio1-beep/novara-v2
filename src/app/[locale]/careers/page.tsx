@@ -10,7 +10,7 @@ export default async function CareersPage({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
-      <section className="container-x section-sm"><div className="card mx-auto max-w-2xl p-10 text-center"><h2 className="t-card font-[family-name:--font-display]">{t("openTitle")}</h2><p className="mt-4 leading-relaxed text-[--color-text-muted]">{t("openBody")}</p><Link href="/contact" className="btn btn-primary btn-lg mt-8">{t("cta")}</Link></div></section>
+      <section className="container-x section-sm"><div className="card mx-auto max-w-2xl p-10 text-center"><h2 className="t-card font-[family-name:var(--font-display)]">{t("openTitle")}</h2><p className="mt-4 leading-relaxed text-[var(--color-text-muted)]">{t("openBody")}</p><Link href="/contact" className="btn btn-primary btn-lg mt-8">{t("cta")}</Link></div></section>
     </>
   );
 }

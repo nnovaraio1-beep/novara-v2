@@ -29,9 +29,9 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
       <section className="container-x pb-28">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {PANELS.map(({ key, Icon, href }) => {
-            const inner = (<><Icon className="size-5 text-[--color-brand-light]" aria-hidden /><h2 className="mt-5 text-[17px] font-bold">{t(`panels.${key}.title`)}</h2><p className="mt-2 text-[14px] leading-relaxed text-[--color-text-muted]">{t(`panels.${key}.body`)}</p></>);
+            const inner = (<><Icon className="size-5 text-[var(--color-brand-light)]" aria-hidden /><h2 className="mt-5 text-[17px] font-bold">{t(`panels.${key}.title`)}</h2><p className="mt-2 text-[14px] leading-relaxed text-[var(--color-text-muted)]">{t(`panels.${key}.body`)}</p></>);
             return href
-              ? (<Link key={key} href={href} className="card p-7 transition-colors hover:border-[--color-border-strong]">{inner}</Link>)
+              ? (<Link key={key} href={href} className="card p-7 transition-colors hover:border-[var(--color-border-strong)]">{inner}</Link>)
               : (<div key={key} className="card p-7 opacity-60">{inner}</div>);
           })}
         </div>

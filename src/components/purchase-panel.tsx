@@ -22,23 +22,23 @@ export function PurchasePanel({ pkg }: { pkg: Package }) {
   const line = () => ({ slug: pkg.slug, quantity: 1, addons: selected, billing: pkg.billingType });
 
   return (
-    <div className="glass rounded-[--radius-lg] p-7">
+    <div className="glass rounded-[var(--radius-lg)] p-7">
       {custom ? (
-        <><p className="t-label text-[--color-text-dim]">{t("pricing")}</p><p className="mt-2 text-[26px] font-bold">{formatPrice(null, locale)}</p><p className="mt-4 text-[15px] leading-relaxed text-[--color-text-muted]">{t("customQuoteBody")}</p></>
+        <><p className="t-label text-[var(--color-text-dim)]">{t("pricing")}</p><p className="mt-2 text-[26px] font-bold">{formatPrice(null, locale)}</p><p className="mt-4 text-[15px] leading-relaxed text-[var(--color-text-muted)]">{t("customQuoteBody")}</p></>
       ) : (
-        <><p className="t-label text-[--color-text-dim]">{t("total")}</p><p className="mt-2 font-[family-name:--font-display] text-[36px] font-extrabold leading-none">{formatPrice(total, locale, pkg.billingType)}</p></>
+        <><p className="t-label text-[var(--color-text-dim)]">{t("total")}</p><p className="mt-2 font-[family-name:var(--font-display)] text-[36px] font-extrabold leading-none">{formatPrice(total, locale, pkg.billingType)}</p></>
       )}
       {!custom && ADDONS.length > 0 && (
-        <fieldset className="mt-7 border-t border-[--border-hairline] pt-6">
-          <legend className="t-label mb-4 text-[--color-text-dim]">{t("addons")}</legend>
+        <fieldset className="mt-7 border-t border-[var(--border-hairline)] pt-6">
+          <legend className="t-label mb-4 text-[var(--color-text-dim)]">{t("addons")}</legend>
           <div className="max-h-[260px] space-y-2 overflow-y-auto pe-1">
             {ADDONS.map((a) => {
               const on = selected.includes(a.slug);
               return (
-                <label key={a.slug} className={`flex cursor-pointer items-center gap-3 rounded-[--radius-sm] border p-3 transition ${on ? "border-[--color-brand]/60 bg-[--color-brand]/10" : "border-[--border-hairline] hover:border-[--color-border-strong]"}`}>
-                  <input type="checkbox" checked={on} className="size-4 accent-[--color-brand]" onChange={() => setSelected((s) => on ? s.filter((k) => k !== a.slug) : [...s, a.slug])} />
+                <label key={a.slug} className={`flex cursor-pointer items-center gap-3 rounded-[var(--radius-sm)] border p-3 transition ${on ? "border-[var(--color-brand)]/60 bg-[var(--color-brand)]/10" : "border-[var(--border-hairline)] hover:border-[var(--color-border-strong)]"}`}>
+                  <input type="checkbox" checked={on} className="size-4 accent-[var(--color-brand)]" onChange={() => setSelected((s) => on ? s.filter((k) => k !== a.slug) : [...s, a.slug])} />
                   <span className="flex-1 text-[14px]">{addonTitle(a, locale)}</span>
-                  <span className="text-[13px] text-[--color-text-dim]">{formatPrice(a.price, locale)}</span>
+                  <span className="text-[13px] text-[var(--color-text-dim)]">{formatPrice(a.price, locale)}</span>
                 </label>
               );
             })}
@@ -55,7 +55,7 @@ export function PurchasePanel({ pkg }: { pkg: Package }) {
           </>
         )}
       </div>
-      <p className="mt-5 text-[13px] leading-relaxed text-[--color-text-dim]">{t("noAccountNeeded")}</p>
+      <p className="mt-5 text-[13px] leading-relaxed text-[var(--color-text-dim)]">{t("noAccountNeeded")}</p>
     </div>
   );
 }
@@ -67,9 +67,9 @@ export function MobileBuyBar({ pkg }: { pkg: Package }) {
   const router = useRouter();
   const custom = pkg.price === null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[--border-hairline] bg-[--color-bg]/95 p-4 backdrop-blur-xl lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-hairline)] bg-[var(--color-bg)]/95 p-4 backdrop-blur-xl lg:hidden">
       <div className="container-x flex items-center gap-4">
-        <div className="flex-1"><p className="text-[13px] text-[--color-text-dim]">{custom ? t("pricing") : t("total")}</p><p className="text-[19px] font-bold">{formatPrice(pkg.price, locale, pkg.billingType)}</p></div>
+        <div className="flex-1"><p className="text-[13px] text-[var(--color-text-dim)]">{custom ? t("pricing") : t("total")}</p><p className="text-[19px] font-bold">{formatPrice(pkg.price, locale, pkg.billingType)}</p></div>
         <button onClick={() => { if (custom) { router.push("/contact"); return; } cart.add({ slug: pkg.slug, quantity: 1, addons: [], billing: pkg.billingType }); router.push("/cart"); }} className="btn btn-primary btn-md shrink-0">{custom ? t("requestQuote") : t("addToCart")}</button>
       </div>
     </div>
