@@ -402,3 +402,15 @@ body { background: #05070e; }
 .nv-service-showcase .t-section,.nv-catalog-light .t-section{color:#17223a;}
 .nv-service-detail-head{background:radial-gradient(ellipse at 80% 0%,#d0803e20,transparent 58%),radial-gradient(ellipse at 0% 100%,#184d8b35,transparent 64%),#080d18;}
 .nv-package-card .ratio-16-9 {background:#e9e1d7;}
+
+/* Enterprise service gallery: clean architectural white and steel-blue. */
+.nv-service-showcase,.nv-catalog-light {
+  background: radial-gradient(ellipse at 94% 0%,#e6f0ffbd,transparent 44%),radial-gradient(ellipse at 4% 70%,#e5eef665,transparent 42%),#f4f7fb;
+}
+.nv-service-showcase .nv-service-card.card,.nv-catalog-light .nv-service-card.card {
+  border-color:#d9e2ec;
+  box-shadow:0 14px 38px #203a6010;
+}
+.nv-service-card .nv-service-visual {background:#dce6f1;}
+.nv-service-detail-head {background:radial-gradient(ellipse at 80% 0%,#2859ab34,transparent 56%),radial-gradient(ellipse at 0% 100%,#376e953d,transparent 64%),#080d18;}
+.nv-package-card .ratio-16-9 {background:#dbe5f0;}

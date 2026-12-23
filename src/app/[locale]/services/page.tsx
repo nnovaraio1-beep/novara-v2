@@ -42,7 +42,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
               {rows.length === 1 ? (
                 <div className="mt-10">
                   <article className="card grid overflow-hidden lg:grid-cols-2">
-                    <div className="ratio-4-3 relative lg:aspect-auto"><Image unoptimized={rows[0].image.startsWith("/images/services-v3/") || rows[0].image.startsWith("https:") || rows[0].image.startsWith("/api/media/")} src={rows[0].image} alt={ar ? rows[0].titleAr : rows[0].titleEn} fill sizes="(max-width:1024px) 100vw, 680px" loading="lazy" className="object-cover" /></div>
+                    <div className="ratio-4-3 relative lg:aspect-auto"><Image unoptimized={rows[0].image.startsWith("/images/services-v4/") || rows[0].image.startsWith("https:") || rows[0].image.startsWith("/api/media/")} src={rows[0].image} alt={ar ? rows[0].titleAr : rows[0].titleEn} fill sizes="(max-width:1024px) 100vw, 680px" loading="lazy" className="object-cover" /></div>
                     <div className="flex flex-col justify-center p-8 lg:p-12">
                       <h3 className="t-card font-[family-name:var(--font-display)]">{ar ? rows[0].titleAr : rows[0].titleEn}</h3>
                       <p className="mt-4 leading-relaxed text-[var(--color-text-muted)]">{ar ? rows[0].valueAr : rows[0].valueEn}</p>

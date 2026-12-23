@@ -30,7 +30,7 @@ export const getPublicServices = cache(async (): Promise<Service[]> => {
       : r.slug === "whatsapp-order-page" || r.slug === "website-audit" ? "/images/services/web-development.webp"
       : r.slug === "ai-product-photography" ? "/images/services/ai-solutions.webp"
       : `/images/services/${r.slug}.webp`;
-    const image = base && (!storedImage || storedImage === legacyImage || storedImage === `/images/services-v2/${r.slug}.webp`) ? base.image : storedImage ?? "/images/services-v3/web-development.webp";
+    const image = base && (!storedImage || storedImage === legacyImage || storedImage === `/images/services-v2/${r.slug}.webp` || storedImage === `/images/services-v3/${r.slug}.webp`) ? base.image : storedImage ?? "/images/services-v4/web-development.webp";
     return {
       id: r.id, slug: r.slug, group, category: groupTitles[group].en,
       image,

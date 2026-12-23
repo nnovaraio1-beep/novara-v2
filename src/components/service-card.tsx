@@ -14,7 +14,7 @@ export function ServiceCard({ service, index = 0 }: { service: Service; index?: 
   const summary = ar ? service.valueAr : service.valueEn;
   const timeline = ar ? service.timelineAr : service.timelineEn;
   const category = ar ? groupTitles[service.group]?.ar ?? service.category : groupTitles[service.group]?.en ?? service.category;
-  const direct = service.image.startsWith("/images/services-v3/") || service.image.startsWith("https:") || service.image.startsWith("/api/media/");
+  const direct = service.image.startsWith("/images/services-v4/") || service.image.startsWith("https:") || service.image.startsWith("/api/media/");
 
   return (
     <article className="nv-service-card card group">
