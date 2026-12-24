@@ -3,7 +3,7 @@ import { timingSafeEqual } from "node:crypto";
 const MAX_JSON_BYTES = 64 * 1024;
 
 export function siteOrigin(): string {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL;
+  const configured = process.env.SITE_ORIGIN ?? process.env.NEXT_PUBLIC_SITE_URL;
   if (!configured) {
     if (process.env.NODE_ENV === "production") throw new Error("NEXT_PUBLIC_SITE_URL is required in production.");
     return "http://localhost:3000";
@@ -14,7 +14,12 @@ export function siteOrigin(): string {
 export function hasTrustedOrigin(req: Request): boolean {
   const value = req.headers.get("origin");
   if (!value) return false;
-  try { return new URL(value).origin === siteOrigin(); } catch { return false; }
+  try {
+    const origin = new URL(value).origin;
+    const primary = siteOrigin();
+    // Explicitly permit NOVARA's www alias, not arbitrary subdomains.
+    return origin === primary || (primary === "https://nnovara.io" && origin === "https://www.nnovara.io");
+  } catch { return false; }
 }
 
 export async function readJson(req: Request, maxBytes = MAX_JSON_BYTES): Promise<unknown> {
