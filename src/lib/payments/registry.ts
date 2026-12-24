@@ -11,8 +11,6 @@ import { bankTransferProvider } from "./providers/bank-transfer";
  * HyperPay requires explicit mode and merchant configuration. Other online providers remain
  * disabled until implemented.
  */
-const CONFIGURED = (process.env.PAYMENT_PROVIDER ?? "") as ProviderId | "";
-
 const IMPLEMENTED: Partial<Record<ProviderId, () => PaymentProvider>> = {
   bank_transfer: () => bankTransferProvider,
   // stripe:     () => stripeProvider,     // needs `stripe`         (see .env.example)
@@ -23,6 +21,7 @@ const IMPLEMENTED: Partial<Record<ProviderId, () => PaymentProvider>> = {
 };
 
 export function getProvider(): PaymentProvider | null {
+  const CONFIGURED = (process.env.PAYMENT_PROVIDER ?? "") as ProviderId | "";
   if (!CONFIGURED || (CONFIGURED === "hyperpay" && !hyperpayConfigured())) return null;
   const f = IMPLEMENTED[CONFIGURED];
   if (!f) { console.error(`[payments] PAYMENT_PROVIDER="${CONFIGURED}" not implemented — online payment disabled.`); return null; }
