@@ -9,6 +9,7 @@ import { orderAccessToken } from "@/lib/security/order-access";
 import { databaseConfigured } from "@/server/db";
 import { POLICY_VERSION } from "@/data/legal";
 import { hyperpayMode, validateHyperPayBilling } from "@/lib/payments/providers/hyperpay";
+import { CARD_PAYMENT_MAX_FILS } from "@/lib/payments/limits";
 
 export const runtime = "nodejs";
 
@@ -63,6 +64,7 @@ export async function POST(req: Request) {
   } : undefined;
   if (billing && !validateHyperPayBilling(billing)) return NextResponse.json({ error: "billing_details_required" }, { status: 400 });
   if (configuredProvider && resolved.hasSubscription && !configuredProvider.supportsSubscriptions) return NextResponse.json({ error: "subscription_payment_unavailable" }, { status: 409 });
+  if (!mustQuote && configuredProvider?.id === "hyperpay" && resolved.totalFils > CARD_PAYMENT_MAX_FILS) return NextResponse.json({error:"payment_limit_exceeded"},{status:409});
   if (configuredProvider?.id === "hyperpay" && (!mustQuote && (resolved.totalFils <= 0 || resolved.totalFils % 10 !== 0 || resolved.lines.some(l=>l.billing !== "once")))) return NextResponse.json({error:"invalid_payment_amount"},{status:409});
   const order = await repository.createOrder({ orderNumber: newOrderNumber(), status: mustQuote ? "draft" : "pending_payment", email: body.email, resolved });
   await repository.audit({ actor: `guest:${body.email}`, action: "order.created", entity: "order", entityId: order.id, metadata: { totalFils: resolved.totalFils, mustQuote, consent: { terms: true, privacy: true, refund: true, delivery: true, policyVersion: body.policyVersion, recordedAt: new Date().toISOString() } } });
