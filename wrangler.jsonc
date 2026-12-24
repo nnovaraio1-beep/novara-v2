@@ -12,10 +12,11 @@
   "workers_dev": true,
   "preview_urls": true,
   "vars": {
-    "PAYMENT_PROVIDER": "",
-    "HYPERPAY_MODE": "test",
-    "HYPERPAY_LIVE_ENABLED": "false",
-    "ENABLE_BANK_TRANSFER": "false"
+    "PAYMENT_PROVIDER": "hyperpay",
+    "HYPERPAY_MODE": "live",
+    "HYPERPAY_LIVE_ENABLED": "true",
+    "ENABLE_BANK_TRANSFER": "false",
+    "SITE_ORIGIN": "https://nnovara.io"
   },
   "hyperdrive": [
     {
