@@ -48,5 +48,5 @@ export async function GET(req: Request) {
   }
   if (!payment.checkoutIntegrity || !/^sha(256|384|512)-[A-Za-z0-9+/=]+$/.test(payment.checkoutIntegrity)) return new NextResponse("Widget integrity unavailable", { status: 409 });
   const action = new URL(url.pathname + url.search, siteOrigin()); action.searchParams.set("verify", "1");
-  return hyperpayWidget(action, sessionId, payment.checkoutIntegrity, locale);
+  return hyperpayWidget(action, sessionId, payment.checkoutIntegrity, locale, { orderNumber: payment.order.orderNumber, amountFils: payment.amountFils });
 }
