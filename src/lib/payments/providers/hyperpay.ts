@@ -1,4 +1,5 @@
 import type { HyperPayBillingDetails, PaymentProvider } from "../types";
+import { CARD_PAYMENT_MAX_FILS } from "../limits";
 
 // Live mode is opt-in and requires separate production credentials.
 export const hyperpayMode = () => process.env.HYPERPAY_MODE === "live" ? "live" : "test";
@@ -7,7 +8,9 @@ export function hyperpayConfigured() {
   return process.env.PAYMENT_PROVIDER === "hyperpay" && (process.env.HYPERPAY_MODE === "test"
     ? Boolean(process.env.HYPERPAY_ACCESS_TOKEN && process.env.HYPERPAY_ENTITY_ID)
     : process.env.HYPERPAY_MODE === "live" && process.env.HYPERPAY_LIVE_ENABLED === "true" &&
-      Boolean(process.env.HYPERPAY_LIVE_ACCESS_TOKEN && process.env.HYPERPAY_LIVE_ENTITY_ID));
+      Boolean(process.env.HYPERPAY_LIVE_ACCESS_TOKEN && process.env.HYPERPAY_LIVE_ENTITY_ID) &&
+      process.env.SITE_ORIGIN === "https://nnovara.io" &&
+      Boolean(process.env.ORDER_ACCESS_SECRET || process.env.AUTH_SECRET));
 }
 export function amountJod(fils: number) {
   if (!Number.isSafeInteger(fils) || fils <= 0) throw new Error("Invalid amount");
@@ -87,6 +90,7 @@ const unsupported = async (): Promise<never> => { throw new Error("Use bound ser
 export const hyperpayProvider: PaymentProvider = {
   id: "hyperpay", supportsSubscriptions: false, isOffline: false,
   async createPaymentSession(input) {
+    if (input.amountFils > CARD_PAYMENT_MAX_FILS) throw new Error("Merchant transaction limit exceeded");
     const billing = input.billing;
     if (!billing || !validateHyperPayBilling(billing)) throw new Error("Valid 3DS2 billing details required");
     const data = await hyperpayRequest("/v1/checkouts", new URLSearchParams({
