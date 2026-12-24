@@ -9,6 +9,7 @@ import type { Package } from "@/data/packages";
 import type { Service } from "@/data/services";
 import { ADDONS } from "@/data/addons";
 import { POLICY_VERSION } from "@/data/legal";
+import { CARD_PAYMENT_MAX_JOD } from "@/lib/payments/limits";
 
 type Step = 0 | 1 | 2 | 3 | 4;
 type Method = "online" | "bank_transfer" | "quotation";
@@ -39,20 +40,23 @@ export function CheckoutFlow({ onlineAvailable, manualAvailable, services, packa
   const requiresQuote = rows.some((r) => r.item.price === null);
   const subtotal = rows.reduce((s, { line, item }) => item.price === null ? s : s + item.price * line.quantity + line.addons.reduce((a, k) => a + (addonPrice.get(k) ?? 0), 0), 0);
 
+  const exceedsCardLimit = subtotal > CARD_PAYMENT_MAX_JOD;
+  const cardEligible = onlineAvailable && !hasSubscription && !requiresQuote && !exceedsCardLimit;
   const methods: Method[] = useMemo(() => {
     if (requiresQuote) return ["quotation"];
     const m: Method[] = [];
-    if (onlineAvailable && !hasSubscription) m.push("online");
+    if (onlineAvailable && !hasSubscription && !exceedsCardLimit) m.push("online");
     if (manualAvailable) m.push("bank_transfer");
     m.push("quotation");
     return m;
-  }, [requiresQuote, onlineAvailable, manualAvailable, hasSubscription]);
-  const [method, setMethod] = useState<Method>(methods[0]);
+  }, [requiresQuote, onlineAvailable, manualAvailable, hasSubscription, exceedsCardLimit]);
+  const [selectedMethod, setMethod] = useState<Method>(methods[0]);
+  const method = methods.includes(selectedMethod) ? selectedMethod : methods[0];
 
   const steps = ["info", "review", "addons", "billing", "payment"] as const;
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
   const canAdvance = step === 0 ? form.fullName.length > 1 && emailOk : step === 3 ? form.city.trim().length > 0 && form.country.trim().length > 0 &&
-    (!onlineAvailable || hasSubscription || (form.address.trim().length > 0 &&
+    (!cardEligible || (form.address.trim().length > 0 &&
       form.billingState.trim().length > 0 && form.billingPostcode.trim().length > 0 &&
       /^[A-Z]{2}$/.test(form.billingCountryCode.trim().toUpperCase()))) : true;
 
@@ -65,6 +69,7 @@ export function CheckoutFlow({ onlineAvailable, manualAvailable, services, packa
       const data = await res.json();
       if (!res.ok) {
         if (data.error === "billing_details_required") setError(t("errors.billing"));
+        else if (data.error === "payment_limit_exceeded") setError(ar ? "الحد الأقصى للدفع بالبطاقة 1,000 دينار أردني. يرجى اختيار طلب عرض سعر." : "Card payments are limited to JOD 1,000 per transaction. Please request a quotation.");
         else if (data.error === "payment_session_failed") setError(t("errors.paymentSession"));
         else setError(data.error === "online_payment_unavailable" ? t("errors.unavailable") : t("errors.generic"));
         return;
@@ -100,14 +105,15 @@ export function CheckoutFlow({ onlineAvailable, manualAvailable, services, packa
             {step === 0 && <div className="grid gap-5 sm:grid-cols-2">{field("fullName", "text", true)}{field("email", "email", true)}{field("phone", "tel")}{field("company")}</div>}
             {step === 1 && <ul className="space-y-4">{rows.map(({ line, item }) => (<li key={line.slug} className="flex justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 last:border-0"><div><p className="font-semibold">{ar ? item.titleAr : item.titleEn}</p><p className="text-[13px] text-[var(--color-text-dim)]">{item.billing === "monthly" ? t("monthly") : t("oneTime")} · ×{line.quantity}</p></div><p className="shrink-0 font-semibold">{item.price === null ? t("quoteOnly") : formatPrice(item.price * line.quantity, locale)}</p></li>))}</ul>}
             {step === 2 && <div><p className="text-[var(--color-text-muted)]">{t("addonsBody")}</p><ul className="mt-6 space-y-3">{rows.flatMap(({ line }) => line.addons).length === 0 ? <li className="text-[var(--color-text-dim)]">{t("noAddons")}</li> : rows.flatMap(({ line }) => ADDONS.filter((a) => line.addons.includes(a.slug)).map((a) => (<li key={`${line.slug}-${a.slug}`} className="flex justify-between gap-4 text-[15px]"><span className="text-[var(--color-text-muted)]">{ar ? a.titleAr : a.titleEn}</span><span>{formatPrice(a.price, locale)}</span></li>)))}</ul></div>}
-            {step === 3 && <div className="grid gap-5 sm:grid-cols-2">{field("country", "text", true)}{field("city", "text", true)}<div className="sm:col-span-2">{field("address", "text", onlineAvailable && !hasSubscription)}</div>
-                {onlineAvailable && !hasSubscription && <>
+            {step === 3 && <div className="grid gap-5 sm:grid-cols-2">{field("country", "text", true)}{field("city", "text", true)}<div className="sm:col-span-2">{field("address", "text", cardEligible)}</div>
+                {cardEligible && <>
                   <label className="block"><span className="t-label text-[var(--color-text-dim)]">{ar ? "المنطقة / المحافظة" : "State / region"} *</span><input required value={form.billingState} onChange={e => setForm(f => ({ ...f, billingState: e.target.value }))} className="mt-2 h-12 w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--color-bg)] px-4 text-[15px]" /></label>
                   <label className="block"><span className="t-label text-[var(--color-text-dim)]">{ar ? "الرمز البريدي" : "Postal code"} *</span><input required value={form.billingPostcode} onChange={e => setForm(f => ({ ...f, billingPostcode: e.target.value }))} className="mt-2 h-12 w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--color-bg)] px-4 text-[15px]" /></label>
                   <label className="block"><span className="t-label text-[var(--color-text-dim)]">{ar ? "رمز الدولة (حرفان)" : "ISO country code (2 letters)"} *</span><input maxLength={2} required value={form.billingCountryCode} onChange={e => setForm(f => ({ ...f, billingCountryCode: e.target.value.toUpperCase() }))} className="mt-2 h-12 w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--color-bg)] px-4 text-[15px]" /></label>
                 </>}{field("taxNumber")}{field("coupon")}<label className="block sm:col-span-2"><span className="t-label text-[var(--color-text-dim)]">{t("fields.notes")}</span><textarea rows={4} value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} className="mt-2 w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--color-bg)] p-4 text-[15px] outline-none focus:border-[var(--color-brand)]/60" /></label></div>}
             {step === 4 && <div>
               {hasSubscription && <p role="status" className="mb-6 text-[var(--color-text-muted)]">{ar ? "الدفع الإلكتروني والتجديد التلقائي غير متاحين للاشتراكات حالياً. يمكنك طلب عرض سعر أو اختيار التحويل البنكي إن كان متاحاً." : "Online payment and automatic renewal are unavailable for subscriptions. Request a quotation or choose bank transfer when available."}</p>}
+              {onlineAvailable && exceedsCardLimit && !requiresQuote && <p role="status" className="mb-6 text-[var(--color-text-muted)]">{ar ? "الحد الأقصى للدفع بالبطاقة 1,000 دينار للعملية الواحدة. اختر طلب عرض سعر للمبالغ الأعلى." : "Card payments are limited to JOD 1,000 per transaction. Request a quotation for higher amounts."}</p>}
               {!onlineAvailable && !requiresQuote && <p className="mb-6 flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--color-surface)] p-4 text-[14px] leading-relaxed text-[var(--color-text-muted)]"><AlertTriangle className="mt-0.5 size-4 shrink-0 text-[var(--color-text-dim)]" aria-hidden />{t("noGatewayNotice")}</p>}
               <fieldset className="space-y-3"><legend className="t-label mb-3 text-[var(--color-text-dim)]">{t("paymentMethod")}</legend>
                 {methods.map((m) => { const Icon = m === "online" ? CreditCard : m === "bank_transfer" ? Landmark : FileText; return (

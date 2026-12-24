@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { hyperpayWidget } from "@/lib/payments/hyperpay-widget";
 import { requireDb } from "@/server/db";
 import { validOrderAccess } from "@/lib/security/order-access";
+import { siteOrigin } from "@/lib/security/request";
 import { hyperpayConfigured, hyperpayMode, hyperpayRequest, verifiedDebit } from "@/lib/payments/providers/hyperpay";
 
 export const runtime = "nodejs";
@@ -18,7 +19,7 @@ export async function GET(req: Request) {
   const payment = await db.payment.findUnique({ where: { provider_sessionId: { provider: "hyperpay", sessionId } }, include: { order: { include: { items: true } } } });
   if (!payment || payment.order.orderNumber !== number || payment.gatewayMode !== hyperpayMode() || payment.order.currency !== "JOD") return new NextResponse("Not found", { status: 404 });
   const locale = url.searchParams.get("locale") === "ar" ? "ar" : "en";
-  const resultUrl = new URL(`/${locale}/order/success`, process.env.NEXT_PUBLIC_SITE_URL!);
+  const resultUrl = new URL(`/${locale}/order/success`, siteOrigin());
   resultUrl.search = new URLSearchParams({ order: number, access: url.searchParams.get("access")!, mode: "online" }).toString();
   if (payment.status === "paid") return NextResponse.redirect(resultUrl);
   if (payment.status !== "processing" || payment.order.status !== "pending_payment" || payment.order.items.some(i => i.billingType !== "once")) return new NextResponse("Checkout unavailable", { status: 409 });
@@ -46,6 +47,6 @@ export async function GET(req: Request) {
     }
   }
   if (!payment.checkoutIntegrity || !/^sha(256|384|512)-[A-Za-z0-9+/=]+$/.test(payment.checkoutIntegrity)) return new NextResponse("Widget integrity unavailable", { status: 409 });
-  const action = new URL(url.pathname + url.search, process.env.NEXT_PUBLIC_SITE_URL!); action.searchParams.set("verify", "1");
+  const action = new URL(url.pathname + url.search, siteOrigin()); action.searchParams.set("verify", "1");
   return hyperpayWidget(action, sessionId, payment.checkoutIntegrity, locale);
 }
