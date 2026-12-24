@@ -15,16 +15,17 @@ export function hyperpayWidget(action: URL, sessionId: string, integrity: string
   const t = ar ? {
     title: live ? "إتمام الدفع" : "دفع تجريبي فقط", subtitle: live ? "أكمل طلبك بأمان باستخدام بطاقتك البنكية." : "استخدم بطاقة اختبار فقط.",
     total: "المبلغ المستحق", order: "رقم الطلب", once: "دفعة واحدة، دون تجديد تلقائي", secure: "دفع آمن",
-    card: "بيانات البطاقة", cardCopy: "أدخل بيانات بطاقتك في نموذج HyperPay أدناه.",
+    card: "بيانات البطاقة", cardCopy: "يتم التعرف على نوع بطاقتك تلقائياً عند إدخال الرقم.",
     protected: "يُعالج الدفع عبر HyperPay", verify: "تحقق من حالة الدفع", help: "تحتاج مساعدة؟", contact: "تواصل معنا",
     privacy: "الخصوصية", refund: "سياسة الاسترداد", back: "العودة إلى المتجر", note: "لا تُخزّن NOVARA بيانات بطاقتك.",
   } : {
     title: live ? "Complete your payment" : "Test payment only", subtitle: live ? "Complete your order securely using your bank card." : "Use test cards only.",
     total: "Total due", order: "Order number", once: "One-time payment, no automatic renewal", secure: "Secure checkout",
-    card: "Card details", cardCopy: "Enter your card details in the HyperPay form below.",
+    card: "Card details", cardCopy: "Your card brand is detected automatically as you enter its number.",
     protected: "Payments processed by HyperPay", verify: "Check payment status", help: "Need assistance?", contact: "Contact us",
     privacy: "Privacy", refund: "Refund policy", back: "Back to store", note: "NOVARA does not store your card details.",
   };
+  const payLabel = `${ar ? "ادفع الآن" : "Pay now"}${summary ? ` · ${amount} JOD` : ""}`;
   return new NextResponse(`<!doctype html>
 <html lang="${locale}" dir="${ar ? "rtl" : "ltr"}">
 <head>
@@ -41,6 +42,32 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}a:focus-v
 @media(max-width:780px){.shell{padding:19px 18px 25px}.top{padding-bottom:19px}.brand img{width:155px}.layout{grid-template-columns:1fr;gap:23px;padding:22px 0 30px}.intro{padding:0}.headline{margin:18px 0 10px;font-size:33px}.summary{padding:20px;margin-top:20px}.amount strong{font-size:38px}.support{margin-top:15px}.payment{padding:24px;border-radius:21px}.payment-head{gap:10px}.payment h2{font-size:21px}}
 @media(max-width:380px){.shell{padding-inline:12px}.brand img{width:128px}.safe{font-size:11px}.payment{padding:18px}.payment-head{flex-wrap:wrap}.brands{margin-top:3px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Keep the card fields and brand identification inside the provider widget. */
+.payment{background:#fff;padding:36px;border-radius:24px;color:#14243c;box-shadow:0 24px 80px #0005}
+.payment-head{margin-bottom:24px;padding-bottom:20px}
+.payment h2{font-size:25px;font-weight:750}
+.payment p{font-size:14px;line-height:1.6;color:#53657d}
+.widget .wpwl-form-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px;align-items:start;direction:${ar ? "rtl" : "ltr"}}
+.widget .wpwl-form-card::before,.widget .wpwl-form-card::after{display:none}
+.widget .wpwl-form-card > *{grid-column:1/-1;min-width:0}
+.widget .wpwl-form-card > .wpwl-group{width:100%!important;float:none!important;clear:none!important;margin:0!important;min-width:0}
+.widget .wpwl-form-card > .wpwl-group-cardNumber{order:1}
+.widget .wpwl-form-card > .wpwl-group-cardHolder{order:2}
+.widget .wpwl-form-card > .wpwl-group-expiry{grid-column:1;order:3}
+.widget .wpwl-form-card > .wpwl-group-cvv{grid-column:2;order:3}
+.widget .wpwl-form-card > .wpwl-group-submit{order:5}
+.widget .wpwl-form-card .wpwl-wrapper{width:100%!important;float:none!important;min-width:0}
+.widget .wpwl-form-card .wpwl-label{width:100%!important;float:none!important;text-align:start;font-size:14px;line-height:1.4;margin:0 0 8px}
+.widget .wpwl-form-card .wpwl-control{height:52px!important;min-height:52px!important;width:100%!important;border:1px solid #c8d4e2!important;border-radius:12px!important;font-size:16px!important}
+.widget .wpwl-form-card .wpwl-control-cardNumber,.widget .wpwl-form-card .wpwl-control-expiry,.widget .wpwl-form-card .wpwl-control-cvv{direction:ltr;text-align:left}
+.widget .wpwl-form-card .wpwl-button-pay{min-height:56px;border-radius:12px!important;background:linear-gradient(120deg,#1761e9,#1247c7)!important;font-size:16px!important;font-weight:750!important;white-space:normal}
+.widget .wpwl-form-card .wpwl-button-pay:disabled{opacity:.6;cursor:not-allowed}
+.widget .wpwl-form-card .wpwl-hint{line-height:1.5}
+.payment-foot{margin-top:24px;padding-top:18px}
+@media(max-width:780px){.payment{padding:24px}.headline{font-size:30px}.layout{gap:18px}.summary{padding:16px;margin-top:17px}.order{padding-top:12px}.once{margin-top:10px}.payment-head{margin-bottom:18px;padding-bottom:16px}.payment h2{font-size:22px}.widget .wpwl-form-card{gap:14px}}
+@media(max-width:380px){.payment{padding:17px}.widget .wpwl-form-card{gap:12px}.widget .wpwl-form-card .wpwl-label{font-size:12px}.payment p{font-size:13px}}
+@media(max-width:320px){.widget .wpwl-form-card > .wpwl-group-expiry,.widget .wpwl-form-card > .wpwl-group-cvv{grid-column:1/-1}}
 </style>
 </head><body>
 <div class="shell">
@@ -49,9 +76,9 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}a:focus-v
 <section class="intro"><a class="back" href="/${locale}/store"><span aria-hidden="true">${ar ? "→" : "←"}</span>${t.back}</a><h1 class="headline">${t.title}</h1><p class="subtitle">${t.subtitle}</p>
 ${summary ? `<div class="summary"><div class="muted">${t.total}</div><div class="amount"><strong>${escape(amount)}</strong><span class="currency">JOD</span></div><div class="order"><span class="muted">${t.order}</span><b>${escape(summary.orderNumber)}</b></div><div class="once">${t.once}</div></div>` : ""}
 <p class="support">${t.help} <a href="/${locale}/contact">${t.contact}</a></p></section>
-<section class="payment" aria-labelledby="card-title"><header class="payment-head"><div><h2 id="card-title">${t.card}</h2><p>${t.cardCopy}</p></div><div class="brands" aria-label="Visa and Mastercard"><span class="brand-pill">VISA</span><span class="brand-pill mc">Mastercard</span></div></header>
+<section class="payment" aria-labelledby="card-title"><header class="payment-head"><div><h2 id="card-title">${t.card}</h2><p>${t.cardCopy}</p></div></header>
 <div class="widget"><form action="${escape(action.href)}" class="paymentWidgets" data-brands="VISA MASTER"></form></div>
-<script nonce="${nonce}">var wpwlOptions = { paymentTarget: "_top", locale: "${locale}" };</script>
+<script nonce="${nonce}">var wpwlOptions = { paymentTarget: "_top", locale: "${locale}", style: "logos", brandDetection: true, brandDetectionType: "binlist", imageStyle: "svg", labels: { submit: ${JSON.stringify(payLabel)} } };</script>
 <script nonce="${nonce}" src="${HYPERPAY_ORIGIN}/v1/paymentWidgets.js?checkoutId=${encodeURIComponent(sessionId)}" integrity="${escape(integrity)}" crossorigin="anonymous"></script>
 <footer class="payment-foot"><div class="provider"><span class="lock" aria-hidden="true"></span>${t.protected}</div><p>${t.note}</p><a class="status" href="${escape(action.href)}">${t.verify}</a></footer></section>
 </main><footer class="bottom"><span>© ${new Date().getFullYear()} NOVARA Digital Solutions</span><div class="links"><a href="/${locale}/privacy">${t.privacy}</a><a href="/${locale}/refund-policy">${t.refund}</a></div></footer>
